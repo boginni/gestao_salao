@@ -53,7 +53,7 @@ class AppController {
     final hasSignedOutOfSavedAccount =
         activeAccount.id == activeAccountId && activeAccount.hasUser;
 
-    if (!hasSignedOutOfSavedAccount) {
+    if (hasSignedOutOfSavedAccount == false) {
       return;
     }
 

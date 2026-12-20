@@ -30,9 +30,9 @@ class WorkspaceShellController {
       return;
     }
 
-    final isWorkspaceShown = store.state is WorkspaceShellStoreSuccessState;
+    final isNothingShown = store.state is! WorkspaceShellStoreSuccessState;
 
-    if (!isWorkspaceShown) {
+    if (isNothingShown) {
       store.state = WorkspaceShellStoreState.loading();
     }
 

@@ -56,8 +56,9 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
     LegalEntityParams params,
   ) async {
     final normalizedParams = paramsFormat.normalize(params);
+    final hasInvalidParams = !paramsFormat.isValid(normalizedParams);
 
-    if (!paramsFormat.isValid(normalizedParams)) {
+    if (hasInvalidParams) {
       return Result.failure(
         InvalidLegalEntityParamsFailure(StackTrace.current),
       );
@@ -79,8 +80,9 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
     LegalEntityParams params,
   ) async {
     final normalizedParams = paramsFormat.normalize(params);
+    final hasInvalidParams = !paramsFormat.isValid(normalizedParams);
 
-    if (!paramsFormat.isValid(normalizedParams)) {
+    if (hasInvalidParams) {
       return Result.failure(
         InvalidLegalEntityParamsFailure(StackTrace.current),
       );

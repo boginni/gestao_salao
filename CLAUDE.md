@@ -37,7 +37,7 @@ The hand-written base (`ui/app`, `ui/workspaces`, `ui/workspace_shell`, `ui/sett
 
 ```bash
 flutter pub get
-dart analyze                      # also runs architecture_lints; 6 known infos: class_says_what on the two Dio interceptors and three design-system builders, avoid_widget_methods on ThemeRegistryWidget.of
+dart analyze                      # also runs architecture_lints; known infos: avoid_widget_methods on ThemeRegistryWidget.of, avoid_one_letter_names on AppDependencies' `GetIt i`, data_store_holds_state on AuthSessionStoragesStore, and name_what_it_is on every setter's `value` (a lint bug, see lint_implementation.md)
 flutter test
 (cd packages/app_design_system && flutter test)   # theme contrast and responsive layout
 flutter test --update-goldens

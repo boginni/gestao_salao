@@ -73,7 +73,7 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
         userId: requestedByUserId,
       );
 
-      if (!canManageWorkspace) {
+      if (canManageWorkspace == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 
@@ -97,7 +97,7 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
       );
       final isOwner = requesterRole == MemberRoleEnum.owner;
 
-      if (!isOwner) {
+      if (isOwner == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 

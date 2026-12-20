@@ -54,6 +54,7 @@ class SavedAccountsListComponent extends StatelessWidget {
               isActive: account.id == accounts.activeAccountId,
               onSwitch: isSwitching ? null : onSwitch,
             ),
+
           if (showsAddAccount)
             ActionSettingTile(
               title: l10n.add_account,

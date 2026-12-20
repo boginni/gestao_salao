@@ -16,9 +16,9 @@ class WorkspacesController {
   /// The store is kept between visits: workspaces already shown stay on
   /// screen while they are loaded again, for one created meanwhile.
   Future<void> loadWorkspaces() async {
-    final areWorkspacesShown = store.state is WorkspacesStoreSuccessState;
+    final isNothingShown = store.state is! WorkspacesStoreSuccessState;
 
-    if (!areWorkspacesShown) {
+    if (isNothingShown) {
       store.state = WorkspacesStoreState.loading();
     }
 

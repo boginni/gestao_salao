@@ -55,8 +55,9 @@ class LocationRepositoryImpl implements LocationRepository {
     required String requestedByUserId,
   }) async {
     final normalizedParams = paramsFormat.normalize(params);
+    final hasInvalidParams = !paramsFormat.isValid(normalizedParams);
 
-    if (!paramsFormat.isValid(normalizedParams)) {
+    if (hasInvalidParams) {
       return Result.failure(InvalidLocationParamsFailure(StackTrace.current));
     }
 
@@ -87,8 +88,9 @@ class LocationRepositoryImpl implements LocationRepository {
     required String requestedByUserId,
   }) async {
     final normalizedParams = paramsFormat.normalize(params);
+    final hasInvalidParams = !paramsFormat.isValid(normalizedParams);
 
-    if (!paramsFormat.isValid(normalizedParams)) {
+    if (hasInvalidParams) {
       return Result.failure(InvalidLocationParamsFailure(StackTrace.current));
     }
 
@@ -108,7 +110,7 @@ class LocationRepositoryImpl implements LocationRepository {
         locationId,
       );
 
-      if (!doesLocationExist) {
+      if (doesLocationExist == false) {
         return Result.failure(LocationNotFoundFailure(StackTrace.current));
       }
 
@@ -131,7 +133,7 @@ class LocationRepositoryImpl implements LocationRepository {
       userId: requestedByUserId,
     );
 
-    if (!canManageWorkspace) {
+    if (canManageWorkspace == false) {
       return WorkspaceAccessDeniedFailure(StackTrace.current);
     }
 
@@ -146,7 +148,7 @@ class LocationRepositoryImpl implements LocationRepository {
       defaultLegalEntityId,
     );
 
-    if (!isDefaultLegalEntityInWorkspace) {
+    if (isDefaultLegalEntityInWorkspace == false) {
       return InvalidLocationParamsFailure(StackTrace.current);
     }
 

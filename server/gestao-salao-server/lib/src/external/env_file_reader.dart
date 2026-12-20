@@ -9,8 +9,9 @@ class EnvFileReader {
 
   Map<String, String> readOver(Map<String, String> processEnvironment) {
     final file = File(filePath);
+    final isFileMissing = !file.existsSync();
 
-    if (!file.existsSync()) {
+    if (isFileMissing) {
       return processEnvironment;
     }
 

@@ -16,9 +16,9 @@ class AppStoresDependencies {
     String? itemId,
   }) {
     final storeName = '$T/${workspaceId ?? ''}/${itemId ?? ''}';
-    final isStoreKept = stores.isRegistered<T>(instanceName: storeName);
+    final isStoreMissing = !stores.isRegistered<T>(instanceName: storeName);
 
-    if (!isStoreKept) {
+    if (isStoreMissing) {
       stores.registerSingleton<T>(createStore(), instanceName: storeName);
     }
 

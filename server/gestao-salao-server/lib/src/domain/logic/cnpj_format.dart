@@ -21,7 +21,9 @@ class CnpjFormat {
 
   /// [cnpj] must be normalized.
   bool isValid(String cnpj) {
-    if (!_shape.hasMatch(cnpj)) {
+    final hasCnpjShape = _shape.hasMatch(cnpj);
+
+    if (hasCnpjShape == false) {
       return false;
     }
 

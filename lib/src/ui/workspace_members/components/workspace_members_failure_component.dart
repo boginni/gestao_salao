@@ -19,6 +19,7 @@ class WorkspaceMembersFailureComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final isAccessDenied = failure is WorkspaceAccessDeniedFailure;
+    final canTryAgain = !isAccessDenied;
 
     return Center(
       child: Padding(
@@ -33,7 +34,7 @@ class WorkspaceMembersFailureComponent extends StatelessWidget {
                   : l10n.could_not_load_the_members,
               textAlign: TextAlign.center,
             ),
-            if (!isAccessDenied)
+            if (canTryAgain)
               FilledButton(
                 onPressed: onTryAgain,
                 child: Text(l10n.try_again),

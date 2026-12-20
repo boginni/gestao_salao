@@ -35,7 +35,7 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
         userId: requestedByUserId,
       );
 
-      if (!canManageWorkspace) {
+      if (canManageWorkspace == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 
@@ -52,8 +52,9 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
     required String requestedByUserId,
   }) async {
     final normalizedParams = paramsFormat.normalize(params);
+    final hasInvalidParams = !paramsFormat.isValid(normalizedParams);
 
-    if (!paramsFormat.isValid(normalizedParams)) {
+    if (hasInvalidParams) {
       return Result.failure(
         InvalidLegalEntityParamsFailure(StackTrace.current),
       );
@@ -65,7 +66,7 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
         userId: requestedByUserId,
       );
 
-      if (!canManageWorkspace) {
+      if (canManageWorkspace == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 
@@ -96,8 +97,9 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
     required String requestedByUserId,
   }) async {
     final normalizedParams = paramsFormat.normalize(params);
+    final hasInvalidParams = !paramsFormat.isValid(normalizedParams);
 
-    if (!paramsFormat.isValid(normalizedParams)) {
+    if (hasInvalidParams) {
       return Result.failure(
         InvalidLegalEntityParamsFailure(StackTrace.current),
       );
@@ -109,7 +111,7 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
         userId: requestedByUserId,
       );
 
-      if (!canManageWorkspace) {
+      if (canManageWorkspace == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 
@@ -118,7 +120,7 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
         legalEntityId,
       );
 
-      if (!doesLegalEntityExist) {
+      if (doesLegalEntityExist == false) {
         return Result.failure(LegalEntityNotFoundFailure(StackTrace.current));
       }
 

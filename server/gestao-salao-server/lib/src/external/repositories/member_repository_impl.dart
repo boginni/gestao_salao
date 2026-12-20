@@ -31,7 +31,7 @@ class MemberRepositoryImpl implements MemberRepository {
         userId: requestedByUserId,
       );
 
-      if (!canManageMembers) {
+      if (canManageMembers == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 
@@ -53,8 +53,9 @@ class MemberRepositoryImpl implements MemberRepository {
     final role = params.role;
     final isEmailValid = email.contains('@') && !email.contains(' ');
     final isRoleAllowed = role != null && role.canBeGivenToNewMembers;
+    final hasInvalidParams = !isEmailValid || !isRoleAllowed;
 
-    if (!isEmailValid || !isRoleAllowed) {
+    if (hasInvalidParams) {
       return Result.failure(InvalidMemberParamsFailure(StackTrace.current));
     }
 
@@ -64,7 +65,7 @@ class MemberRepositoryImpl implements MemberRepository {
         userId: requestedByUserId,
       );
 
-      if (!canManageMembers) {
+      if (canManageMembers == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 
@@ -116,9 +117,9 @@ class MemberRepositoryImpl implements MemberRepository {
     required MemberRoleEnum? role,
     required String requestedByUserId,
   }) async {
-    final isRoleAllowed = role != null && role.canBeGivenToNewMembers;
+    final isRoleRefused = role == null || !role.canBeGivenToNewMembers;
 
-    if (!isRoleAllowed) {
+    if (isRoleRefused) {
       return Result.failure(InvalidMemberParamsFailure(StackTrace.current));
     }
 
@@ -128,7 +129,7 @@ class MemberRepositoryImpl implements MemberRepository {
         userId: requestedByUserId,
       );
 
-      if (!canManageMembers) {
+      if (canManageMembers == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 
@@ -171,7 +172,7 @@ class MemberRepositoryImpl implements MemberRepository {
         userId: requestedByUserId,
       );
 
-      if (!canManageMembers) {
+      if (canManageMembers == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
       }
 

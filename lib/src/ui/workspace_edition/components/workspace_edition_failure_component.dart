@@ -19,6 +19,7 @@ class WorkspaceEditionFailureComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final isAddressInvalid = failure is InvalidRouteParamsFailure;
+    final canTryAgain = !isAddressInvalid;
 
     return Center(
       child: Padding(
@@ -33,7 +34,7 @@ class WorkspaceEditionFailureComponent extends StatelessWidget {
                   : l10n.could_not_load_this_workspace,
               textAlign: TextAlign.center,
             ),
-            if (!isAddressInvalid)
+            if (canTryAgain)
               OutlinedButton(
                 onPressed: onTryAgain,
                 child: Text(l10n.try_again),

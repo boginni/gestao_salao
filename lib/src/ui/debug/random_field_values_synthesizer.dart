@@ -205,17 +205,17 @@ class RandomFieldValuesSynthesizer {
   }
 
   /// Fourteen characters with valid check digits, unformatted. With
-  /// [allowsLetters], the first twelve may hold capital letters, as CNPJs do
+  /// [canHoldLetters], the first twelve may hold capital letters, as CNPJs do
   /// since July 2026.
-  String cnpj({bool allowsLetters = true}) {
+  String cnpj({bool canHoldLetters = true}) {
     const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     final characters = StringBuffer();
 
     for (var position = 0; position < 12; position++) {
-      final usesLetter = allowsLetters && random.nextInt(4) == 0;
+      final isLetter = canHoldLetters && random.nextInt(4) == 0;
 
       characters.write(
-        usesLetter ? letters[random.nextInt(letters.length)] : digits(1),
+        isLetter ? letters[random.nextInt(letters.length)] : digits(1),
       );
     }
 

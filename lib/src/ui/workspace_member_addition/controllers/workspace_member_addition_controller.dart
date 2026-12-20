@@ -21,9 +21,9 @@ class WorkspaceMemberAdditionController {
   /// The store is kept between visits: one opened after an addition starts a
   /// new one, while an unfinished one keeps what the user typed.
   void init() {
-    final hasWorkspaceId = workspaceId?.isNotEmpty ?? false;
+    final isMissingWorkspaceId = workspaceId?.isEmpty ?? true;
 
-    if (!hasWorkspaceId) {
+    if (isMissingWorkspaceId) {
       store.state = WorkspaceMemberAdditionStoreState.failure(
         InvalidRouteParamsFailure(StackTrace.current),
       );
@@ -44,8 +44,9 @@ class WorkspaceMemberAdditionController {
   /// other failures are reported.
   Future<void> add() async {
     final isFormValid = store.formKey.currentState?.validate() ?? false;
+    final isSaveBlocked = !isFormValid || store.isSaving;
 
-    if (!isFormValid || store.isSaving) {
+    if (isSaveBlocked) {
       return;
     }
 

@@ -69,9 +69,10 @@ class FirebaseAccountDatasource {
       body: jsonEncode(body),
     );
 
-    final isSuccess = response.statusCode >= 200 && response.statusCode < 300;
+    final isErrorStatus =
+        response.statusCode < 200 || response.statusCode >= 300;
 
-    if (!isSuccess) {
+    if (isErrorStatus) {
       throw http.ClientException(
         'Firebase $method answered ${response.statusCode}: ${response.body}',
         response.request?.url,

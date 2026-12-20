@@ -39,9 +39,11 @@ class WorkspaceLegalEntityFormController {
     final hasWorkspaceId = workspaceId?.isNotEmpty ?? false;
     final hasLegalEntityId = legalEntityId?.isNotEmpty ?? false;
     final isEditing = mode == LegalEntityFormModeEnum.edition;
-    final areParamsValid = hasWorkspaceId && (!isEditing || hasLegalEntityId);
+    final isCreating = mode == LegalEntityFormModeEnum.creation;
+    final isMissingLegalEntityId = isEditing && !hasLegalEntityId;
+    final isMissingParams = !hasWorkspaceId || isMissingLegalEntityId;
 
-    if (!areParamsValid) {
+    if (isMissingParams) {
       store.state = WorkspaceLegalEntityFormStoreState.failure(
         InvalidRouteParamsFailure(StackTrace.current),
       );
@@ -55,7 +57,7 @@ class WorkspaceLegalEntityFormController {
       return;
     }
 
-    if (!isEditing) {
+    if (isCreating) {
       store.state = WorkspaceLegalEntityFormStoreState.success();
       return;
     }
@@ -126,8 +128,9 @@ class WorkspaceLegalEntityFormController {
   /// answers the form shows, so only other failures are reported.
   Future<void> save({required VoidCallback onSaved}) async {
     final isFormValid = store.formKey.currentState?.validate() ?? false;
+    final isSaveBlocked = !isFormValid || store.isSaving;
 
-    if (!isFormValid || store.isSaving) {
+    if (isSaveBlocked) {
       return;
     }
 
@@ -135,6 +138,7 @@ class WorkspaceLegalEntityFormController {
     store.isSaving = true;
 
     final isEditing = mode == LegalEntityFormModeEnum.edition;
+    final isCreating = mode == LegalEntityFormModeEnum.creation;
     final result = isEditing
         ? await repository.update(
             workspaceId ?? '',
@@ -161,7 +165,7 @@ class WorkspaceLegalEntityFormController {
       result.failure.throwError();
     }
 
-    if (!isEditing) {
+    if (isCreating) {
       clearForm();
     }
 

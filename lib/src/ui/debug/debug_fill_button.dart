@@ -13,7 +13,7 @@ class DebugFillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!kDebugMode) {
+    if (kReleaseMode || kProfileMode) {
       return const SizedBox.shrink();
     }
 

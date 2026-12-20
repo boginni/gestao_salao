@@ -21,11 +21,11 @@ class WorkspaceLegalEntitiesController {
   /// reported as an error. What is already shown stays on screen while it
   /// loads again, for one registered or edited meanwhile.
   Future<void> loadLegalEntities() async {
-    final isAnythingShown =
-        store.state is WorkspaceLegalEntitiesStoreSuccessState ||
-        store.state is WorkspaceLegalEntitiesStoreEmptyState;
+    final isNothingShown =
+        store.state is! WorkspaceLegalEntitiesStoreSuccessState &&
+        store.state is! WorkspaceLegalEntitiesStoreEmptyState;
 
-    if (!isAnythingShown) {
+    if (isNothingShown) {
       store.state = WorkspaceLegalEntitiesStoreState.loading();
     }
 

@@ -36,6 +36,7 @@ class WorkspaceNavigationDrawerWidget extends StatelessWidget {
             style: textTheme.titleSmall,
           ),
         ),
+
         for (final module in modules) ...[
           if (module == WorkspaceModuleEnum.account)
             const Padding(

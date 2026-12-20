@@ -26,9 +26,9 @@ class WorkspaceMembersController {
   /// reported as an error. The store is kept between visits: members already
   /// shown stay on screen while they are loaded again, for one added meanwhile.
   Future<void> loadMembers() async {
-    final areMembersShown = store.state is WorkspaceMembersStoreSuccessState;
+    final isNothingShown = store.state is! WorkspaceMembersStoreSuccessState;
 
-    if (!areMembersShown) {
+    if (isNothingShown) {
       store.state = WorkspaceMembersStoreState.loading();
     }
 
@@ -100,10 +100,11 @@ class WorkspaceMembersController {
       return;
     }
 
-    showMembers([
-      for (final shownMember in shownMembers())
-        if (shownMember.userId != member.userId) shownMember,
-    ]);
+    final remainingMembers = shownMembers().where(
+      (shownMember) => shownMember.userId != member.userId,
+    );
+
+    showMembers([...remainingMembers]);
   }
 
   /// The owner being protected and being denied are answers the list shows,

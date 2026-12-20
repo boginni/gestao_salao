@@ -52,8 +52,9 @@ class WorkspaceEditionController {
 
   Future<void> save({required VoidCallback onSaved}) async {
     final isFormValid = store.formKey.currentState?.validate() ?? false;
+    final isSaveBlocked = !isFormValid || store.isSaving;
 
-    if (!isFormValid || store.isSaving) {
+    if (isSaveBlocked) {
       return;
     }
 

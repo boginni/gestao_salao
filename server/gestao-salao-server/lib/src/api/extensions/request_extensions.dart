@@ -10,8 +10,9 @@ extension SignedInUserRequestExtension on Request {
   String get bearerToken {
     final authorization = headers['authorization'] ?? '';
     const prefix = 'Bearer ';
+    final hasBearerPrefix = authorization.startsWith(prefix);
 
-    if (!authorization.startsWith(prefix)) {
+    if (hasBearerPrefix == false) {
       return '';
     }
 

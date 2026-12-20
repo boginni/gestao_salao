@@ -79,7 +79,7 @@ class FirebaseTokenDatasource {
   }
 
   Future<Map<String, String>> _loadCertificates() async {
-    if (!store.isExpired) {
+    if (store.isExpired == false) {
       return store.certificatesByKeyId;
     }
 
