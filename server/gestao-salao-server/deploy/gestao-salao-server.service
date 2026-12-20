@@ -1,0 +1,20 @@
+[Unit]
+Description=Gestão Salão server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=gestao-salao-server
+Group=gestao-salao-server
+WorkingDirectory=/opt/gestao-salao-server
+EnvironmentFile=/etc/gestao-salao-server/env
+ExecStart=/opt/gestao-salao-server/bin/server
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

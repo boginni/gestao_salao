@@ -1,0 +1,17 @@
+{
+  "actions": [
+    {
+      "name": "Deploy",
+      "steps": [
+        { "onThisComputer": "sh bundle.sh" },
+        { "copyToServer": { "from": "../dist/gestao-salao-server.tar.gz", "to": "gestao-salao-server.tar.gz" } },
+        { "copyToServer": { "from": "~/.local/share/com.example.ec2_manager/services/gest-o-sal-o-server/firebase-service-account.json", "to": "gestao-salao-server.service-account.json" } },
+        { "onServer": "rm -rf gestao-salao-server && tar xzf gestao-salao-server.tar.gz && rm gestao-salao-server.tar.gz && sudo sh gestao-salao-server/setup.sh '{domain}' {port}" }
+      ]
+    },
+    { "name": "Status", "steps": [{ "onServer": "systemctl status gestao-salao-server --no-pager --lines=20" }] },
+    { "name": "Logs", "steps": [{ "onServer": "sudo journalctl -u gestao-salao-server -n 200 --no-pager" }] },
+    { "name": "Restart", "steps": [{ "onServer": "sudo systemctl restart gestao-salao-server && sleep 2 && systemctl is-active gestao-salao-server" }] },
+    { "name": "Health", "steps": [{ "onThisComputer": "curl -sS --fail-with-body --max-time 15 https://{domain}/health" }] }
+  ]
+}

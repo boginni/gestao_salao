@@ -1,0 +1,22 @@
+name: gestao_salao_server
+description: "HTTP API for Gestão Salão: checks Firebase sign-ins and keeps the data in Postgres."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  dart_jsonwebtoken: ^3.4.1
+  error_handler_with_result:
+    path: ../../../feature_support_lib/packages/error_handler_with_result
+  googleapis_auth: ^2.4.0
+  http: ^1.7.0
+  postgres: ^3.7.2
+  shelf: ^1.4.3
+  shelf_router: ^1.1.5
+
+dev_dependencies:
+  lints: ^6.0.0
+  mocktail: ^1.0.5
+  test: ^1.25.6
