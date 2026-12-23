@@ -72,6 +72,6 @@ env.json
 **/failures/
 
 # Secrets: kept in secrets/ and in the app's encrypted store, never in git
-secrets/
+/secrets/
 /android/app/google-services.json
 /lib/src/external/firebase/firebase_options.dart
