@@ -642,34 +642,8 @@
   "price_tables_for_groups_of_clients": "Price tables for groups of clients",
   "such_as_relatives_paying_the_minimum_price": "Such as relatives paying the minimum price.",
   "fill_in_every_number_with_margins_under_100": "Fill in every number, with margins adding up to less than 100%",
-  "animations": "Animations",
-  "play_again": "Play again",
-  "when_off_everything_shows_its_final_look_at_once": "When off, everything shows its final look at once. The device's reduce motion setting turns them off too.",
-  "made_to_feel_good_to_use": "Made to feel good to use",
-  "each_effect_below_is_a_candidate_for_the_app": "Each effect below is a candidate for the app, with where it could go. Colours come from the theme, so they follow light and dark.",
-  "spotlight": "Spotlight",
-  "a_soft_light_follows_the_pointer": "A soft light follows the pointer, or the finger, across the card. For cards the user picks from, such as the workspaces.",
-  "move_the_pointer_over_this_card": "Move the pointer over this card",
-  "tilt_and_counting_up": "Tilt and counting up",
-  "the_card_leans_toward_the_pointer": "The card leans toward the pointer, and its number counts up when it appears. For the few numbers that matter, such as the dashboard's.",
-  "money_in_today": "Money in today",
-  "moving_border": "Moving border",
-  "a_light_runs_around_the_most_important_action": "A light runs around the edge of the one action that matters most on a page, such as issuing an invoice. This button does nothing.",
-  "words_rising_in": "Words rising in",
-  "text_rises_in_word_by_word": "Text rises in word by word, for a welcome or an empty page.",
-  "welcome_back_your_first_session_starts_at_x": "Welcome back, your first session starts at {x}",
-  "@welcome_back_your_first_session_starts_at_x": {
-    "placeholders": {
-      "x": {
-        "type": "String"
-      }
-    }
-  },
-  "rows_one_after_another": "Rows one after another",
-  "the_rows_of_a_sheet_come_in_one_by_one": "The rows of a sheet come in one by one when the list loads, instead of all at once.",
   "measures_and_pricing": "Measures and pricing",
   "partial_use_margins_minimum_price_and_stock": "Partial use of a package, margins, minimum price, selling at cost, minimum stock and bulk.",
-  "effects_that_make_the_app_feel_good_to_use": "Effects that make the app feel good to use, and a switch that turns them all off.",
   "the_salons_public_page_with_sample_texts": "The salon's public page and its settings, with sample texts. Nothing is saved.",
   "visits_to_the_public_page_with_sample_numbers": "Visits to the salon's public page, with sample numbers."
 }

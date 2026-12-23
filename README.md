@@ -51,7 +51,7 @@ test/                  # tests mirroring lib/src
 ```
 
 It depends on two sibling repositories, cloned next to this folder:
-`../feature_support_lib` (`Result`/`Failure`, typed routes, architecture lints)
+`../support_lib` (`Result`/`Failure`, typed routes, architecture lints)
 and `../feature_lib` (auth and settings).
 
 ## Running the app

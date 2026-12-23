@@ -88,7 +88,7 @@ Each package is built to be **exported to another project as is**.
 | `app_assets` | Images, fonts and other assets | — |
 | `app_design_system` | Theme (`AppThemeSettings`), responsive layout, design-system widgets | `app_assets` |
 
-`error_handler_with_result` (`Result<T>`, the `Failure` hierarchy, also used by the server) and `custom_go_router` (typed routes over `go_router`) come from `../feature_support_lib/packages/`, by path, shared with other projects. Auth and settings come from `../feature_lib/packages/` (`feature_auth`, `feature_auth_settings`, `feature_auth_firebase`, `feature_auth_sandbox`, `feature_settings`, `feature_settings_components`). Don't change any of them from here: both repositories have their own `CLAUDE.md`. Code meant to be shared between projects grows there; suggest it instead of building a copy here.
+`error_handler_with_result` (`Result<T>`, the `Failure` hierarchy, also used by the server) and `custom_go_router` (typed routes over `go_router`) come from `../support_lib/packages/`, by path, shared with other projects. Auth and settings come from `../feature_lib/packages/` (`feature_auth`, `feature_auth_settings`, `feature_auth_firebase`, `feature_auth_sandbox`, `feature_settings`, `feature_settings_components`). Don't change any of them from here: both repositories have their own `CLAUDE.md`. Code meant to be shared between projects grows there; suggest it instead of building a copy here.
 
 - A package never imports the app (`package:gestao_salao/...`, renamed per project) or another package's `lib/src`. Edges only along the table; keep the graph shallow and acyclic and justify new edges.
 - Each package is complete: own `pubspec.yaml` (`resolution: workspace`), `README.md`, `CHANGELOG.md`, barrel file `lib/<package>.dart`, and code generation run from inside it. None has a `CHANGELOG.md` so far; add one when touching them.
@@ -200,7 +200,7 @@ The most important rules in this file: code is read far more often than it is wr
 
 - Follow `analysis_options.yaml` (relative imports, single quotes, trailing commas, `prefer_final_locals`, `unawaited_futures`, no `print`).
 - **No comments**, except `// BUG:`, `// TODO:` and `// REFACTOR:`, and `///` before a declaration for something truly non-obvious (a quirk, a measured threshold, a workaround).
-- `dart analyze` also runs `architecture_lints` (`../feature_support_lib`, its README lists every rule): new code follows them.
+- `dart analyze` also runs `architecture_lints` (`../support_lib`, its README lists every rule): new code follows them.
 - Enum types end with `Enum` and live in a file named after them: `ColorModeEnum` in `color_mode_enum.dart` (values stay plain: `ColorModeEnum.dark`). Generated code is exempt.
 - Prefer `const` constructors and immutable state.
 

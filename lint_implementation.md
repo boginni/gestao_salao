@@ -55,7 +55,7 @@ accepted.
    README says an empty noun is "fine as a setter's value".
    `NamedVariableVisitor` works out `isOfSetter` and passes it to
    `checkParameter`, but `NameWhatItIs.checkParameter` never reads it. The fix
-   belongs in `feature_support_lib`, so I left the setters alone. The
+   belongs in `support_lib`, so I left the setters alone. The
    `@override get value` of `ValueListenable` isn't flagged, which is right.
 2. **`are` is not in `questionWords`**, but `were` is. `areParamsValid` and
    `areMembersShown` were reported as names without a noun. I renamed them

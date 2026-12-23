@@ -8,7 +8,7 @@ environment:
 
 dependencies:
   error_handler_with_result:
-    path: ../../../feature_support_lib/packages/error_handler_with_result
+    path: ../../../support_lib/packages/error_handler_with_result
   gestao_salao_server:
     path: ../gestao-salao-server
   http: ^1.7.0

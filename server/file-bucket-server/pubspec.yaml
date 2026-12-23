@@ -12,7 +12,7 @@ workspace:
 
 dependencies:
   error_handler_with_result:
-    path: ../../../feature_support_lib/packages/error_handler_with_result
+    path: ../../../support_lib/packages/error_handler_with_result
   file_bucket_core:
     path: packages/file_bucket_core
   file_bucket_self_hosted:

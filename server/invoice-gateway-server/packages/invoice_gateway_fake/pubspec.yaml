@@ -10,7 +10,7 @@ resolution: workspace
 
 dependencies:
   error_handler_with_result:
-    path: ../../../../../feature_support_lib/packages/error_handler_with_result
+    path: ../../../../../support_lib/packages/error_handler_with_result
   invoice_gateway_core:
     path: ../invoice_gateway_core
   xml: ^7.0.1

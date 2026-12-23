@@ -11,7 +11,7 @@ resolution: workspace
 dependencies:
   crypto: ^3.0.6
   error_handler_with_result:
-    path: ../../../../../feature_support_lib/packages/error_handler_with_result
+    path: ../../../../../support_lib/packages/error_handler_with_result
   file_bucket_core:
     path: ../file_bucket_core
   http: ^1.6.0

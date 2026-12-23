@@ -21,7 +21,6 @@ import '../workspace_client_form/workspace_client_form_route.dart';
 import '../workspace_invoice_danfse/workspace_invoice_danfse_route.dart';
 import '../workspace_financial_record_details/workspace_financial_record_details_route.dart';
 import '../analytics_prototype/analytics_prototype_route.dart';
-import '../animations_prototype/animations_prototype_route.dart';
 import '../pricing_prototype/pricing_prototype_route.dart';
 import '../site_prototype/site_prototype_route.dart';
 import '../prototypes/prototypes_route.dart';
@@ -113,10 +112,6 @@ class AppRoutes {
         ),
         CustomGoRoute(
           config: PricingPrototypeRouteConfig(),
-          redirect: redirectSignedOutToSignIn,
-        ),
-        CustomGoRoute(
-          config: AnimationsPrototypeRouteConfig(),
           redirect: redirectSignedOutToSignIn,
         ),
         CustomGoRoute(
