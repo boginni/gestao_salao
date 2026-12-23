@@ -19,6 +19,7 @@ const testLegalEntityParams = LegalEntityParams(
   legalName: 'Salão Exemplo Ltda',
   tradeName: 'Salão Exemplo',
   municipalRegistration: '',
+  municipalityCode: '3550308',
   taxRegime: TaxRegimeEnum.simplesNacional,
   address: testAddress,
 );
@@ -29,6 +30,7 @@ const testLegalEntity = LegalEntityEntity(
   legalName: 'Salão Exemplo Ltda',
   tradeName: 'Salão Exemplo',
   municipalRegistration: '',
+  municipalityCode: '3550308',
   taxRegime: TaxRegimeEnum.simplesNacional,
   address: testAddress,
 );

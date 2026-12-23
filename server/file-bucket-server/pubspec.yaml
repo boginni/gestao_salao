@@ -1,0 +1,25 @@
+name: file_bucket_server
+description: "A self-hosted file bucket: keeps objects on its disk and serves signed upload and download URLs. Also the local stand-in for S3 or Firebase Storage."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+workspace:
+  - packages/file_bucket_core
+  - packages/file_bucket_self_hosted
+
+dependencies:
+  error_handler_with_result:
+    path: ../../../feature_support_lib/packages/error_handler_with_result
+  file_bucket_core:
+    path: packages/file_bucket_core
+  file_bucket_self_hosted:
+    path: packages/file_bucket_self_hosted
+  shelf: ^1.4.3
+  shelf_router: ^1.1.5
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

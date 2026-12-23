@@ -10,6 +10,10 @@ class ServerSettings {
     required this.firebaseProjectId,
     required this.firebaseServiceAccountFile,
     required this.allowedOrigin,
+    required this.invoiceGatewayUrl,
+    required this.invoiceGatewayApiKey,
+    required this.fileBucketUrl,
+    required this.fileBucketSigningKey,
   });
 
   final int port;
@@ -35,4 +39,19 @@ class ServerSettings {
   final String firebaseServiceAccountFile;
 
   final String allowedOrigin;
+
+  /// Where `server/invoice-gateway-server` listens.
+  final String invoiceGatewayUrl;
+
+  /// The gateway's `API_KEY`. When empty or wrong, every invoice fails and
+  /// its history shows the gateway's 401.
+  final String invoiceGatewayApiKey;
+
+  /// Where the app reaches `server/file-bucket-server`: phones on the
+  /// network need this machine's address, not 127.0.0.1.
+  final String fileBucketUrl;
+
+  /// The bucket's `SIGNING_KEY`. When empty or wrong, the bucket refuses
+  /// every upload and download with 403.
+  final String fileBucketSigningKey;
 }

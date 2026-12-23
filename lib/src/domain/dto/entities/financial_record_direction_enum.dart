@@ -1,0 +1,1 @@
+enum FinancialRecordDirectionEnum { incoming, outgoing }

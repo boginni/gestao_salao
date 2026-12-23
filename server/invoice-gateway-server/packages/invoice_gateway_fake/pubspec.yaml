@@ -1,0 +1,20 @@
+name: invoice_gateway_fake
+description: "A fake national NFS-e authority, in memory: answers like the official API, with XML and a DANFSe marked as test only."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.11.0
+
+resolution: workspace
+
+dependencies:
+  error_handler_with_result:
+    path: ../../../../../feature_support_lib/packages/error_handler_with_result
+  invoice_gateway_core:
+    path: ../invoice_gateway_core
+  xml: ^7.0.1
+
+dev_dependencies:
+  mocktail: ^1.0.5
+  test: ^1.25.6

@@ -70,21 +70,27 @@ void main() {
 
   testWidgets('given a tablet '
       'when the shell opens '
-      'then the modules are in a compact rail', (tester) async {
+      'then the modules are in a compact rail '
+      'and the Menu Drawer starts closed', (tester) async {
     await pumpShellAtWidth(tester, 800);
 
     expect(findRail(tester).extended, isFalse);
+    expect(find.byType(WorkspaceNavigationDrawerWidget), findsNothing);
   });
 
-  testWidgets('given a desktop '
-      'when the shell opens '
-      'then the modules are in an extended rail', (tester) async {
-    await pumpShellAtWidth(tester, 1200);
+  testWidgets('given a tablet '
+      'when the menu button is pressed '
+      'then the Menu Drawer opens with its sections', (tester) async {
+    await pumpShellAtWidth(tester, 800);
 
-    expect(findRail(tester).extended, isTrue);
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Menu Drawer'), findsOneWidget);
+    expect(find.text('Administration'), findsOneWidget);
   });
 
-  for (final width in [1600.0, 2560.0]) {
+  for (final width in [1200.0, 1600.0, 2560.0]) {
     testWidgets('given a screen $width wide '
         'when the shell opens '
         'then the modules are in a drawer that stays open', (tester) async {

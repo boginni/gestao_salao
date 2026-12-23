@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestao_salao/src/domain/dto/entities/member_entity.dart';
 import 'package:gestao_salao/src/domain/dto/entities/member_role_enum.dart';
 import 'package:gestao_salao/src/domain/dto/entities/workspace_entity.dart';
+import 'package:gestao_salao/src/domain/repositories/client_repository.dart';
 import 'package:gestao_salao/src/domain/repositories/legal_entity_repository.dart';
 import 'package:gestao_salao/src/domain/repositories/member_repository.dart';
 import 'package:gestao_salao/src/domain/repositories/workspace_repository.dart';
@@ -24,6 +25,8 @@ class MockMemberRepository extends Mock implements MemberRepository {}
 
 class MockLegalEntityRepository extends Mock implements LegalEntityRepository {}
 
+class MockClientRepository extends Mock implements ClientRepository {}
+
 void main() {
   const workspace = WorkspaceEntity(
     id: 'workspace-id',
@@ -34,6 +37,7 @@ void main() {
   late MockWorkspaceRepository workspaces;
   late MockMemberRepository members;
   late MockLegalEntityRepository legalEntities;
+  late MockClientRepository clients;
 
   setUp(() async {
     await AppDependencies.restart();
@@ -41,6 +45,7 @@ void main() {
     workspaces = MockWorkspaceRepository();
     members = MockMemberRepository();
     legalEntities = MockLegalEntityRepository();
+    clients = MockClientRepository();
 
     when(
       () => workspaces.findMineById('workspace-id'),
@@ -61,7 +66,11 @@ void main() {
     ).thenAnswer((_) async => const Result.success([]));
 
     AppDependencies.registerSingleton<MemberRepository>(members);
+    when(
+      () => clients.findByWorkspace('workspace-id'),
+    ).thenAnswer((_) async => const Result.success([]));
     AppDependencies.registerSingleton<LegalEntityRepository>(legalEntities);
+    AppDependencies.registerSingleton<ClientRepository>(clients);
   });
 
   tearDown(AppDependencies.restart);

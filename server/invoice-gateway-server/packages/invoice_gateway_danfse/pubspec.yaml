@@ -1,0 +1,17 @@
+name: invoice_gateway_danfse
+description: "Draws the DANFSe, the printable copy of an NFS-e, as a PDF; outside production, marked as not valid."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.11.0
+
+resolution: workspace
+
+dependencies:
+  invoice_gateway_core:
+    path: ../invoice_gateway_core
+  pdf: ^3.11.3
+
+dev_dependencies:
+  test: ^1.25.6

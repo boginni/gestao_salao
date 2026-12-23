@@ -1,12 +1,16 @@
 import 'package:postgres/postgres.dart';
 
+import '../../domain/dto/entities/change_record_type_enum.dart';
+import '../../domain/dto/entities/change_type_enum.dart';
 import '../../domain/dto/entities/location_entity.dart';
 import '../../domain/dto/params/location_params.dart';
 import '../dto/models/location_model.dart';
+import 'postgres_change_datasource.dart';
 
 class PostgresLocationDatasource {
   const PostgresLocationDatasource(
-    this.database, {
+    this.database,
+    this.changes, {
     this.columns =
         'id, name, postal_code, street, street_number, complement, '
         'district, city, state, default_legal_entity_id',
@@ -14,13 +18,15 @@ class PostgresLocationDatasource {
 
   final Pool<void> database;
 
+  final PostgresChangeDatasource changes;
+
   /// What every query answers with, in [LocationModel.fromColumns]'s names.
   final String columns;
 
   Future<List<LocationEntity>> findByWorkspace(String workspaceId) async {
     final rows = await database.execute(
       Sql.named('''
-        select $columns from locations
+        select $columns from ws_locations
         where workspace_id = @workspaceId::uuid
         order by name
       '''),
@@ -35,7 +41,7 @@ class PostgresLocationDatasource {
   Future<bool> exists(String workspaceId, String locationId) async {
     final rows = await database.execute(
       Sql.named('''
-        select 1 from locations
+        select 1 from ws_locations
         where workspace_id = @workspaceId::uuid and id::text = @locationId
       '''),
       parameters: {'workspaceId': workspaceId, 'locationId': locationId},
@@ -46,11 +52,13 @@ class PostgresLocationDatasource {
 
   Future<LocationEntity> insert(
     String workspaceId,
-    LocationParams params,
-  ) async {
-    final rows = await database.execute(
-      Sql.named('''
-        insert into locations (
+    LocationParams params, {
+    required String changedByUserId,
+  }) {
+    return database.runTx((transaction) async {
+      final rows = await transaction.execute(
+        Sql.named('''
+        insert into ws_locations (
           workspace_id, name, postal_code, street, street_number, complement,
           district, city, state, default_legal_entity_id
         )
@@ -60,20 +68,35 @@ class PostgresLocationDatasource {
         )
         returning $columns
       '''),
-      parameters: {'workspaceId': workspaceId, ...valuesOf(params)},
-    );
+        parameters: {'workspaceId': workspaceId, ...valuesOf(params)},
+      );
 
-    return LocationModel.fromColumns(rows.single.toColumnMap());
+      final location = LocationModel.fromColumns(rows.single.toColumnMap());
+
+      await changes.append(
+        transaction,
+        workspaceId: workspaceId,
+        recordType: ChangeRecordTypeEnum.location,
+        recordId: location.id,
+        changeType: ChangeTypeEnum.created,
+        changedByUserId: changedByUserId,
+        recordData: location.toChangeData(),
+      );
+
+      return location;
+    });
   }
 
   Future<LocationEntity> update(
     String workspaceId,
     String locationId,
-    LocationParams params,
-  ) async {
-    final rows = await database.execute(
-      Sql.named('''
-        update locations set
+    LocationParams params, {
+    required String changedByUserId,
+  }) {
+    return database.runTx((transaction) async {
+      final rows = await transaction.execute(
+        Sql.named('''
+        update ws_locations set
           name = @name,
           postal_code = @postalCode,
           street = @street,
@@ -87,14 +110,27 @@ class PostgresLocationDatasource {
         where workspace_id = @workspaceId::uuid and id::text = @locationId
         returning $columns
       '''),
-      parameters: {
-        'workspaceId': workspaceId,
-        'locationId': locationId,
-        ...valuesOf(params),
-      },
-    );
+        parameters: {
+          'workspaceId': workspaceId,
+          'locationId': locationId,
+          ...valuesOf(params),
+        },
+      );
 
-    return LocationModel.fromColumns(rows.single.toColumnMap());
+      final location = LocationModel.fromColumns(rows.single.toColumnMap());
+
+      await changes.append(
+        transaction,
+        workspaceId: workspaceId,
+        recordType: ChangeRecordTypeEnum.location,
+        recordId: location.id,
+        changeType: ChangeTypeEnum.updated,
+        changedByUserId: changedByUserId,
+        recordData: location.toChangeData(),
+      );
+
+      return location;
+    });
   }
 
   Map<String, Object?> valuesOf(LocationParams params) {

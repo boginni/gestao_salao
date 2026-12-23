@@ -7,6 +7,7 @@ class AddMemberParamsJsonFormat {
   AddMemberParams fromJson(Map<String, dynamic> json) {
     return AddMemberParams(
       email: json['email'] as String? ?? '',
+      name: json['name'] as String? ?? '',
       role: MemberRoleEnum.values.asNameMap()[json['role']],
     );
   }

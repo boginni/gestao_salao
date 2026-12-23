@@ -105,17 +105,17 @@ void main() {
       'then it keeps the workspace and module', () {
     final route = WorkspaceShellRoute(
       workspaceId: 'downtown',
-      module: WorkspaceModuleEnum.financial,
+      module: WorkspaceModuleEnum.invoices,
     );
     final routeConfig = WorkspaceShellRouteConfig(
-      module: WorkspaceModuleEnum.financial,
+      module: WorkspaceModuleEnum.invoices,
     );
     final parsedRoute =
         routeConfig.getRouteFromParams({'workspaceId': 'downtown'})
             as WorkspaceShellRoute;
 
-    expect(route.toPath(), '/workspaces/downtown/financial');
-    expect(routeConfig.fullPath, '/workspaces/:workspaceId/financial');
+    expect(route.toPath(), '/workspaces/downtown/invoices');
+    expect(routeConfig.fullPath, '/workspaces/:workspaceId/invoices');
     expect(parsedRoute.toPath(), route.toPath());
   });
 }

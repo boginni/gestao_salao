@@ -82,7 +82,11 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
       }
 
       return Result.success(
-        await datasource.insert(workspaceId, normalizedParams),
+        await datasource.insert(
+          workspaceId,
+          normalizedParams,
+          changedByUserId: requestedByUserId,
+        ),
       );
     } catch (e, s) {
       return Result.failureFromCatch(e, s);
@@ -137,7 +141,12 @@ class LegalEntityRepositoryImpl implements LegalEntityRepository {
       }
 
       return Result.success(
-        await datasource.update(workspaceId, legalEntityId, normalizedParams),
+        await datasource.update(
+          workspaceId,
+          legalEntityId,
+          normalizedParams,
+          changedByUserId: requestedByUserId,
+        ),
       );
     } catch (e, s) {
       return Result.failureFromCatch(e, s);

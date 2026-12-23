@@ -56,6 +56,9 @@ dependencies:
   get_it: ^9.2.1
   go_router: any
   shared_preferences: ^2.5.0
+  printing: ^6.0.0
+  file_picker: ^13.6.3
+  mime: ^2.1.0
 
 dev_dependencies:
   flutter_test:

@@ -1,7 +1,7 @@
 import 'dart:io';
 
+import 'package:file_bucket_self_hosted/file_bucket_self_hosted.dart';
 import 'package:gestao_salao_server/gestao_salao_server.dart';
-import 'package:gestao_salao_server/src/external/env_file_reader.dart';
 import 'package:gestao_salao_server/src/external/server_settings_reader.dart';
 import 'package:googleapis_auth/auth_io.dart';
 import 'package:http/http.dart' as http;
@@ -29,6 +29,9 @@ Future<void> main() async {
     ),
   );
 
+  const changes = PostgresChangeDatasource();
+  final members = PostgresMemberDatasource(database, changes);
+
   final serviceAccountClient = await clientViaServiceAccount(
     ServiceAccountCredentials.fromJson(
       await File(settings.firebaseServiceAccountFile).readAsString(),
@@ -50,13 +53,14 @@ Future<void> main() async {
     ),
     workspaces: WorkspacesController(
       WorkspaceRepositoryImpl(
-        PostgresWorkspaceDatasource(database),
-        PostgresMemberDatasource(database),
+        PostgresWorkspaceDatasource(database, members, changes),
+        members,
+        PostgresInvoiceDatasource(database),
       ),
     ),
     members: MembersController(
       MemberRepositoryImpl(
-        PostgresMemberDatasource(database),
+        members,
         FirebaseAccountDatasource(
           serviceAccountClient,
           projectId: settings.firebaseProjectId,
@@ -65,15 +69,82 @@ Future<void> main() async {
     ),
     legalEntities: LegalEntitiesController(
       LegalEntityRepositoryImpl(
-        PostgresLegalEntityDatasource(database),
-        PostgresMemberDatasource(database),
+        PostgresLegalEntityDatasource(database, changes),
+        members,
       ),
     ),
     locations: LocationsController(
       LocationRepositoryImpl(
-        PostgresLocationDatasource(database),
-        PostgresLegalEntityDatasource(database),
-        PostgresMemberDatasource(database),
+        PostgresLocationDatasource(database, changes),
+        PostgresLegalEntityDatasource(database, changes),
+        members,
+      ),
+    ),
+    sessions: SessionsController(
+      SessionRepositoryImpl(
+        PostgresSessionDatasource(database, changes),
+        PostgresCatalogItemDatasource(database, changes),
+        members,
+      ),
+    ),
+    files: FilesController(
+      FileRepositoryImpl(
+        PostgresFileDatasource(database),
+        members,
+        SelfHostedFileBucketRepositoryImpl(
+          SelfHostedBucketDatasource(http.Client()),
+          urlFormat: ObjectUrlFormat(
+            bucketUrl: Uri.parse(settings.fileBucketUrl),
+            signatureFormat: ObjectSignatureFormat(
+              signingKey: settings.fileBucketSigningKey,
+            ),
+          ),
+        ),
+      ),
+    ),
+    clients: ClientsController(
+      ClientRepositoryImpl(
+        PostgresClientDatasource(database, changes),
+        members,
+      ),
+    ),
+    catalogItems: CatalogItemsController(
+      CatalogItemRepositoryImpl(
+        PostgresCatalogItemDatasource(database, changes),
+        members,
+      ),
+    ),
+    financialRecords: FinancialRecordsController(
+      FinancialRecordRepositoryImpl(
+        PostgresFinancialRecordDatasource(database),
+        members,
+      ),
+    ),
+    stockMovements: StockMovementsController(
+      StockMovementRepositoryImpl(
+        PostgresStockMovementDatasource(database),
+        PostgresCatalogItemDatasource(database, changes),
+        members,
+      ),
+    ),
+    priceTables: PriceTablesController(
+      PriceTableRepositoryImpl(
+        PostgresPriceTableDatasource(database, changes),
+        members,
+      ),
+    ),
+    invoices: InvoicesController(
+      InvoiceRepositoryImpl(
+        PostgresInvoiceDatasource(database),
+        InvoiceGatewayDatasource(
+          http.Client(),
+          baseUrl: settings.invoiceGatewayUrl,
+          apiKey: settings.invoiceGatewayApiKey,
+        ),
+        members,
+        PostgresLegalEntityDatasource(database, changes),
+        PostgresClientDatasource(database, changes),
+        PostgresCatalogItemDatasource(database, changes),
       ),
     ),
   );

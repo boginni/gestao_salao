@@ -7,6 +7,7 @@ class LegalEntityParamsModel extends LegalEntityParams {
     required super.legalName,
     required super.tradeName,
     required super.municipalRegistration,
+    required super.municipalityCode,
     required super.taxRegime,
     required super.address,
   });
@@ -17,6 +18,7 @@ class LegalEntityParamsModel extends LegalEntityParams {
       legalName: params.legalName,
       tradeName: params.tradeName,
       municipalRegistration: params.municipalRegistration,
+      municipalityCode: params.municipalityCode,
       taxRegime: params.taxRegime,
       address: params.address,
     );
@@ -28,6 +30,7 @@ class LegalEntityParamsModel extends LegalEntityParams {
       'legalName': legalName,
       'tradeName': tradeName,
       'municipalRegistration': municipalRegistration,
+      'municipalityCode': municipalityCode,
       'taxRegime': taxRegime?.name,
       'address': AddressModel.fromEntity(address).toJson(),
     };

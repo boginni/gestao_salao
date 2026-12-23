@@ -21,6 +21,7 @@ class WorkspaceMemberAdditionRandomFillButton extends StatelessWidget {
     final synthesizer = RandomFieldValuesSynthesizer(Random());
 
     store.emailController.text = synthesizer.email();
+    store.nameController.text = synthesizer.personName();
     store.role = synthesizer.oneOf(MemberRoleEnum.givenToNewMembers);
   }
 

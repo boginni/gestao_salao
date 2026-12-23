@@ -1,0 +1,20 @@
+name: trinks_import
+description: "Reads a salon's clients, services and products from the Trinks API and saves them into Gestão Salão's database, to have real-looking data while developing."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  error_handler_with_result:
+    path: ../../../feature_support_lib/packages/error_handler_with_result
+  gestao_salao_server:
+    path: ../gestao-salao-server
+  http: ^1.7.0
+  postgres: ^3.7.2
+
+dev_dependencies:
+  lints: ^6.0.0
+  mocktail: ^1.0.5
+  test: ^1.25.6

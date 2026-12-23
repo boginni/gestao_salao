@@ -6,7 +6,20 @@ import '../app/app_dependencies.dart';
 import '../settings/components/account_settings_section_view.dart';
 import '../settings/components/appearance_settings_view.dart';
 import '../settings/settings_route.dart';
+import '../../domain/dto/entities/catalog_item_kind_enum.dart';
+import '../workspace_catalog_items/components/workspace_catalog_items_view.dart';
+import '../workspace_catalog_items/controllers/workspace_catalog_items_controller.dart';
+import '../workspace_catalog_items/controllers/workspace_catalog_items_store.dart';
+import '../workspace_clients/components/workspace_clients_view.dart';
+import '../workspace_clients/controllers/workspace_clients_controller.dart';
+import '../workspace_clients/controllers/workspace_clients_store.dart';
 import '../workspace_details/components/workspace_details_view.dart';
+import '../workspace_financial_records/components/workspace_financial_records_view.dart';
+import '../workspace_financial_records/controllers/workspace_financial_records_controller.dart';
+import '../workspace_financial_records/controllers/workspace_financial_records_store.dart';
+import '../workspace_invoices/components/workspace_invoices_view.dart';
+import '../workspace_invoices/controllers/workspace_invoices_controller.dart';
+import '../workspace_invoices/controllers/workspace_invoices_store.dart';
 import '../workspace_details/controllers/workspace_details_controller.dart';
 import '../workspace_details/controllers/workspace_details_store.dart';
 import '../workspace_legal_entities/components/workspace_legal_entities_view.dart';
@@ -15,6 +28,12 @@ import '../workspace_legal_entities/controllers/workspace_legal_entities_store.d
 import '../workspace_members/components/workspace_members_view.dart';
 import '../workspace_members/controllers/workspace_members_controller.dart';
 import '../workspace_members/controllers/workspace_members_store.dart';
+import '../workspace_price_tables/components/workspace_price_tables_view.dart';
+import '../workspace_price_tables/controllers/workspace_price_tables_controller.dart';
+import '../workspace_price_tables/controllers/workspace_price_tables_store.dart';
+import '../workspace_stock_movements/components/workspace_stock_movements_view.dart';
+import '../workspace_stock_movements/controllers/workspace_stock_movements_controller.dart';
+import '../workspace_stock_movements/controllers/workspace_stock_movements_store.dart';
 import 'components/module_placeholder_component.dart';
 import 'components/workspace_admin_component.dart';
 import 'components/workspace_module_scroll_component.dart';
@@ -166,6 +185,80 @@ class WorkspaceShellRoute extends AppRoute {
       ),
       WorkspaceModuleEnum.settings => WorkspaceModuleScrollComponent(
         child: AppearanceSettingsView(controller: settingsRoute.controller),
+      ),
+      WorkspaceModuleEnum.clients => WorkspaceClientsView(
+        controller: WorkspaceClientsController(
+          AppDependencies.get(),
+          store: AppDependencies.stores.keep(
+            WorkspaceClientsStore.new,
+            workspaceId: workspaceId,
+          ),
+          workspaceId: workspaceId ?? '',
+        ),
+      ),
+      WorkspaceModuleEnum.services => WorkspaceCatalogItemsView(
+        controller: WorkspaceCatalogItemsController(
+          AppDependencies.get(),
+          store: AppDependencies.stores.keep(
+            WorkspaceCatalogItemsStore.new,
+            workspaceId: workspaceId,
+            itemId: CatalogItemKindEnum.service.name,
+          ),
+          workspaceId: workspaceId ?? '',
+          kind: CatalogItemKindEnum.service,
+        ),
+      ),
+      WorkspaceModuleEnum.products => WorkspaceCatalogItemsView(
+        controller: WorkspaceCatalogItemsController(
+          AppDependencies.get(),
+          store: AppDependencies.stores.keep(
+            WorkspaceCatalogItemsStore.new,
+            workspaceId: workspaceId,
+            itemId: CatalogItemKindEnum.product.name,
+          ),
+          workspaceId: workspaceId ?? '',
+          kind: CatalogItemKindEnum.product,
+        ),
+      ),
+      WorkspaceModuleEnum.priceTables => WorkspacePriceTablesView(
+        controller: WorkspacePriceTablesController(
+          AppDependencies.get(),
+          store: AppDependencies.stores.keep(
+            WorkspacePriceTablesStore.new,
+            workspaceId: workspaceId,
+          ),
+          workspaceId: workspaceId ?? '',
+        ),
+      ),
+      WorkspaceModuleEnum.financialRecords => WorkspaceFinancialRecordsView(
+        controller: WorkspaceFinancialRecordsController(
+          AppDependencies.get(),
+          store: AppDependencies.stores.keep(
+            WorkspaceFinancialRecordsStore.new,
+            workspaceId: workspaceId,
+          ),
+          workspaceId: workspaceId ?? '',
+        ),
+      ),
+      WorkspaceModuleEnum.stockMovements => WorkspaceStockMovementsView(
+        controller: WorkspaceStockMovementsController(
+          AppDependencies.get(),
+          store: AppDependencies.stores.keep(
+            WorkspaceStockMovementsStore.new,
+            workspaceId: workspaceId,
+          ),
+          workspaceId: workspaceId ?? '',
+        ),
+      ),
+      WorkspaceModuleEnum.invoices => WorkspaceInvoicesView(
+        controller: WorkspaceInvoicesController(
+          AppDependencies.get(),
+          store: AppDependencies.stores.keep(
+            WorkspaceInvoicesStore.new,
+            workspaceId: workspaceId,
+          ),
+          workspaceId: workspaceId ?? '',
+        ),
       ),
       _ => ModulePlaceholderComponent(module: module),
     };

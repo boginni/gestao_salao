@@ -1,0 +1,16 @@
+name: invoice_gateway_core
+description: "What issuing an NFS-e is, in the national standard's terms: entities, failures and the contracts every implementation follows. No I/O."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.11.0
+
+resolution: workspace
+
+dependencies:
+  error_handler_with_result:
+    path: ../../../../../feature_support_lib/packages/error_handler_with_result
+
+dev_dependencies:
+  test: ^1.25.6

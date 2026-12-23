@@ -67,6 +67,7 @@ class _WorkspaceLegalEntitiesViewState
           WorkspaceLegalEntitiesStoreSuccessState(:final legalEntities) =>
             WorkspaceLegalEntitiesSuccessComponent(
               legalEntities: legalEntities,
+              cardsScrollController: controller.store.cardsScrollController,
               onAdd: openRegistration,
               onEdit: openEdition,
             ),

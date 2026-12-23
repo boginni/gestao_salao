@@ -7,7 +7,7 @@ extension MemberRoleEnumLabels on MemberRoleEnum {
     return switch (this) {
       MemberRoleEnum.owner => l10n.owner,
       MemberRoleEnum.admin => l10n.administrator,
-      MemberRoleEnum.worker => l10n.worker,
+      MemberRoleEnum.worker => l10n.professional,
     };
   }
 }

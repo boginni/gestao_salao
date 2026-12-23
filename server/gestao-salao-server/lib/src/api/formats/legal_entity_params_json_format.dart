@@ -17,6 +17,7 @@ class LegalEntityParamsJsonFormat {
       legalName: textOf(json['legalName']),
       tradeName: textOf(json['tradeName']),
       municipalRegistration: textOf(json['municipalRegistration']),
+      municipalityCode: textOf(json['municipalityCode']),
       taxRegime: TaxRegimeEnum.values.asNameMap()[json['taxRegime']],
       address: AddressEntity(
         postalCode: textOf(address['postalCode']),

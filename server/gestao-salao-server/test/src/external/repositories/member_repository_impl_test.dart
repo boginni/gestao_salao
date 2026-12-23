@@ -57,6 +57,8 @@ void main() {
         workspaceId,
         userId: any(named: 'userId'),
         role: any(named: 'role'),
+        personName: any(named: 'personName'),
+        changedByUserId: any(named: 'changedByUserId'),
       ),
     ).thenAnswer((_) async => newMember);
   });
@@ -113,6 +115,8 @@ void main() {
         workspaceId,
         userId: 'new-user-id',
         role: MemberRoleEnum.worker,
+        personName: 'new@example.com',
+        changedByUserId: adminUserId,
       ),
     ).called(1);
   });
@@ -152,6 +156,8 @@ void main() {
         workspaceId,
         userId: 'new-user-id',
         role: MemberRoleEnum.worker,
+        personName: 'new@example.com',
+        changedByUserId: adminUserId,
       ),
     ).thenAnswer((_) async => null);
 
@@ -224,7 +230,11 @@ void main() {
     expect(roleResult.failure, isA<OwnerMemberIsProtectedFailure>());
     expect(removeResult.failure, isA<OwnerMemberIsProtectedFailure>());
     verifyNever(
-      () => memberDatasource.deleteMember(any(), userId: any(named: 'userId')),
+      () => memberDatasource.deleteMember(
+        any(),
+        userId: any(named: 'userId'),
+        changedByUserId: any(named: 'changedByUserId'),
+      ),
     );
   });
 
@@ -235,7 +245,11 @@ void main() {
       () => memberDatasource.findRole(workspaceId, 'worker-id'),
     ).thenAnswer((_) async => MemberRoleEnum.worker);
     when(
-      () => memberDatasource.deleteMember(workspaceId, userId: 'worker-id'),
+      () => memberDatasource.deleteMember(
+        workspaceId,
+        userId: 'worker-id',
+        changedByUserId: adminUserId,
+      ),
     ).thenAnswer((_) async {});
 
     final result = await repository.remove(
@@ -246,7 +260,39 @@ void main() {
 
     expect(result.isFailure, isFalse);
     verify(
-      () => memberDatasource.deleteMember(workspaceId, userId: 'worker-id'),
+      () => memberDatasource.deleteMember(
+        workspaceId,
+        userId: 'worker-id',
+        changedByUserId: adminUserId,
+      ),
+    ).called(1);
+  });
+
+  test('given an invite with a name typed with spaces '
+      'when it is added '
+      'then the workspace keeps the trimmed name for their person', () async {
+    when(
+      () => memberDatasource.findUserIdByEmail('new@example.com'),
+    ).thenAnswer((_) async => 'new-user-id');
+
+    await repository.add(
+      workspaceId,
+      const AddMemberParams(
+        email: 'new@example.com',
+        role: MemberRoleEnum.worker,
+        name: '  Bia Lima ',
+      ),
+      requestedByUserId: adminUserId,
+    );
+
+    verify(
+      () => memberDatasource.insertMember(
+        workspaceId,
+        userId: 'new-user-id',
+        role: MemberRoleEnum.worker,
+        personName: 'Bia Lima',
+        changedByUserId: adminUserId,
+      ),
     ).called(1);
   });
 }

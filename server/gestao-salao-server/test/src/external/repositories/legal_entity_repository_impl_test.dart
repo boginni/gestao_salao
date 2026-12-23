@@ -26,6 +26,7 @@ void main() {
     legalName: '  Salão Bela Ltda ',
     tradeName: '',
     municipalRegistration: '',
+    municipalityCode: '3550308',
     taxRegime: TaxRegimeEnum.simplesNacional,
     address: AddressEntity(
       postalCode: '01310-100',
@@ -43,6 +44,7 @@ void main() {
     legalName: 'Salão Bela Ltda',
     tradeName: '',
     municipalRegistration: '',
+    municipalityCode: '3550308',
     taxRegime: TaxRegimeEnum.simplesNacional,
     address: AddressEntity(
       postalCode: '01310100',
@@ -61,6 +63,7 @@ void main() {
     legalName: 'Salão Bela Ltda',
     tradeName: '',
     municipalRegistration: '',
+    municipalityCode: '3550308',
     taxRegime: TaxRegimeEnum.simplesNacional,
     address: AddressEntity(
       postalCode: '01310100',
@@ -101,7 +104,11 @@ void main() {
       () => datasource.isCnpjTaken(workspaceId, '12ABC34501DE35'),
     ).thenAnswer((_) async => false);
     when(
-      () => datasource.insert(workspaceId, savedParams),
+      () => datasource.insert(
+        workspaceId,
+        savedParams,
+        changedByUserId: 'admin-id',
+      ),
     ).thenAnswer((_) async => savedLegalEntity);
 
     final result = await repository.create(
@@ -121,6 +128,7 @@ void main() {
       legalName: 'Salão Bela Ltda',
       tradeName: '',
       municipalRegistration: '',
+      municipalityCode: '3550308',
       taxRegime: TaxRegimeEnum.mei,
       address: AddressEntity(
         postalCode: '01310100',
@@ -137,6 +145,7 @@ void main() {
       legalName: 'Salão Bela Ltda',
       tradeName: '',
       municipalRegistration: '',
+      municipalityCode: '3550308',
       taxRegime: null,
       address: AddressEntity(
         postalCode: '01310100',
@@ -159,7 +168,13 @@ void main() {
       expect(result.failure, isA<InvalidLegalEntityParamsFailure>());
     }
 
-    verifyNever(() => datasource.insert(any(), any()));
+    verifyNever(
+      () => datasource.insert(
+        any(),
+        any(),
+        changedByUserId: any(named: 'changedByUserId'),
+      ),
+    );
   });
 
   test('given a worker '
@@ -193,7 +208,13 @@ void main() {
     );
 
     expect(result.failure, isA<LegalEntityAlreadyExistsFailure>());
-    verifyNever(() => datasource.insert(any(), any()));
+    verifyNever(
+      () => datasource.insert(
+        any(),
+        any(),
+        changedByUserId: any(named: 'changedByUserId'),
+      ),
+    );
   });
 
   test('given an edit keeping its own CNPJ '
@@ -210,7 +231,12 @@ void main() {
       ),
     ).thenAnswer((_) async => false);
     when(
-      () => datasource.update(workspaceId, 'legal-entity-id', savedParams),
+      () => datasource.update(
+        workspaceId,
+        'legal-entity-id',
+        savedParams,
+        changedByUserId: 'admin-id',
+      ),
     ).thenAnswer((_) async => savedLegalEntity);
 
     final result = await repository.update(

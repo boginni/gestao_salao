@@ -1,3 +1,5 @@
+export 'src/atoms/app_avatar_widget.dart';
+export 'src/atoms/avatar_initials_format.dart';
 export 'src/atoms/custom_font_builder.dart';
 export 'src/atoms/inverse_brightness_builder.dart';
 export 'src/atoms/rainbow_theme_builder.dart';
@@ -7,4 +9,8 @@ export 'src/atoms/theme_registry_widget.dart';
 export 'src/layout/display_size_breakpoints_settings.dart';
 export 'src/layout/display_size_enum.dart';
 export 'src/layout/responsive_layout_widget.dart';
+export 'src/sheet/records/app_sheet_column_record.dart';
+export 'src/sheet/app_sheet_column_widths_layout.dart';
+export 'src/sheet/records/app_sheet_row_record.dart';
+export 'src/sheet/app_sheet_widget.dart';
 export 'src/theme/app_theme_settings.dart';

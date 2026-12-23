@@ -56,7 +56,14 @@ void main() {
   }
 
   Future<void> addAdmin(WidgetTester tester) async {
-    await tester.enterText(find.byType(TextFormField), 'new@example.com');
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Email'),
+      'new@example.com',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Name (optional)'),
+      ' Ana Souza ',
+    );
     await tester.tap(find.text('Administrator'));
     await tester.pump();
     await tester.tap(find.widgetWithText(FilledButton, 'Add member'));
@@ -80,6 +87,7 @@ void main() {
         'workspace-id',
         const AddMemberParams(
           email: 'new@example.com',
+          name: ' Ana Souza ',
           role: MemberRoleEnum.admin,
         ),
       ),

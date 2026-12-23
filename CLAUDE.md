@@ -18,9 +18,11 @@ Domain vocabulary is **English**. Name new identifiers in the language of their 
 | --- | --- |
 | Workspace | One salon, at one address. A user is a member of one or more; the UI calls it "workspace" |
 | Company | Not used: a workspace stands alone, and its legal entities are the businesses behind it |
-| Member | A user's access to a workspace, with a role: `owner`, `admin`, `worker` |
-| Legal entity | A PJ (CNPJ, legal name, tax regime, address) that belongs to a workspace and can issue its invoices. A workspace has one or more; CNPJs may contain letters (IN RFB 2.229/2024), so they are text |
-| Module | A section of a workspace: dashboard, schedule, clients, services, products, workers, financial, admin (`WorkspaceModuleEnum`) |
+| Member | A user's access to a workspace, with a role: `owner`, `admin`, `worker`, and a person of that workspace (`ac_workspace_n_users.person_id`) |
+| Person | Anyone or any company a workspace deals with (`br_persons`), natural or legal. A person's roles (client, later professional) are tables of their own on its id. A workspace owns its persons; its legal entities and clients are shared by its locations, never with another workspace |
+| Professional | Who does the services: many are hired as PJ, so not employees. From Lei 13.352/2016 (*profissional-parceiro*). The UI and the module say professional; the member role's code is still `worker` |
+| Legal entity | A PJ (CNPJ, legal name, tax regime, address): a legal person of a workspace that can issue its invoices. A workspace has one or more; CNPJs may contain letters (IN RFB 2.229/2024), so they are text |
+| Module | A section of a workspace: dashboard, schedule, clients, services, products, price tables, professionals, money in and out, invoices, stock movements, admin (`WorkspaceModuleEnum`). The Menu Drawer gathers some under an expandable group (`WorkspaceModuleGroupEnum`: Catalog, Financial) |
 | Invoice | A fiscal document for a sale: NFS-e for services, NF-e/NFC-e for products. Not integrated with any tax system yet |
 | Invoice event | One step of an invoice's life, with a copy of the data at that moment (see Domain-specific rules) |
 
@@ -49,7 +51,7 @@ cd packages/app_assets && dart run scripts/generate_sources.dart
 Server (`server/gestao-salao-server/`, its own package, outside the Flutter workspace; setup in `server/gestao-salao-server/README.md`):
 
 ```bash
-cd server/gestao-salao-server && dart pub get && dart analyze && dart test
+cd server/gestao-salao-server && dart pub get && dart analyze && dart test   # -x postgres to skip the database tests
 cd server/gestao-salao-server && dart run bin/migrate.dart     # applies the schema to an empty database
 cd server/gestao-salao-server && dart run bin/server.dart
 ```
@@ -168,6 +170,7 @@ Every screen must open from a URL alone, like a web app.
 ### Tests
 - Mirror `lib/` under `test/src/` (in the app, each package and the server). Name tests `given ... when ... then ...`.
 - Widget tests inject fake repositories and stores (`mocktail`); no real backend.
+- Server datasources are tested against real Postgres (tag `postgres`, `PostgresTestDatabase`, one schema per test file), since mocks can't catch SQL mistakes. A new or changed datasource query gets such a test; repositories keep mocking datasources.
 - Visual checks may render scratch goldens outside the repo; don't commit new goldens unasked.
 
 ## Readability
@@ -214,6 +217,10 @@ A guide, not a rule: don't duplicate or extract by reflex. Validated code (a pag
 - Same layers, with `api/` in place of `ui/`: `api/controllers` (const classes whose methods are shelf handlers), `api/formats` (JSON out), `server_routes.dart` (routing and middleware). `bin/server.dart` is the composition root; no service locator.
 - Repositories return `Result`; an expected failure (`InvalidTokenFailure`) becomes a 4xx response, anything else is thrown so shelf logs it and answers 500. Never swallow it.
 - Postgres is the source of truth. SQL lives in datasources, with named parameters only (`Sql.named`), never string interpolation.
+- **Table names** start with their area, two letters when possible and at most four: `ac_` access (users, members), `ws_` workspaces and locations, `br_` basic registry (persons, clients, legal entities), `ctl_` catalog and stock, `fn_` financial, `au_` audit, `sys_` system (alerts, settings, files; none yet). Base tables are plural (`br_persons`, `fn_invoices`). A junction (n:n) table is `<first singular>_n_<last plural>` with its own `id`: `ac_workspace_n_users`, `br_person_n_contacts`; the `_n_` marks it as one.
+- **Important records keep a history** in `au_changes`: each create, edit and delete appends who, when and a full JSON copy of the record after it (the last copy, for a deletion), in the same transaction as the save, through `PostgresChangeDatasource.append`. It is appended only (a trigger refuses the rest) and keeps no foreign key to its record, so it outlives it; only deleting the whole workspace removes it. Clients, legal entities and catalog items have it; a new important record gets it too.
+- **Types are tables, not text.** Each set of kinds (roles, person types, contact types, tax regimes, item types, invoice event types) is a type table (`ac_member_roles`, `br_contact_types`…) of `id smallint` and `code`, seeded in the schema; other tables keep the id (`role_id`). Ids never change once given. Queries turn codes into ids with a scalar subquery inside `values (...)`, so an unknown code fails on `not null` instead of inserting nothing; the API sends the code, and the app maps it to its enum, icon and text.
+- A person's details live in the table of its kind, keyed by the person's id (`br_natural_persons.person_id`, `br_legal_entities.person_id`); role tables do the same (`br_clients`). Composite foreign keys keep a row's workspace and kind equal to its person's.
 - **No migrations yet.** The schema is one file, `server/gestao-salao-server/migrations/0001_schema.sql`, applied by `bin/migrate.dart`. A schema change rewrites that file and the database is wiped (`drop schema public cascade`); never add a second file. Numbered, append-only migrations start only once real data exists, and the user decides when.
 - `architecture_lints` doesn't know `api/` yet, so check its layer rules by hand: `domain` imports neither `external` nor `api`, and `api` doesn't import `external`.
 

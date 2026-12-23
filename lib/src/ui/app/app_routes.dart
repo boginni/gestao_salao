@@ -16,8 +16,21 @@ import '../settings/settings_route.dart';
 import '../splash/splash_route.dart';
 import '../workspace_creation/workspace_creation_route.dart';
 import '../workspace_edition/workspace_edition_route.dart';
+import '../workspace_catalog_item_form/workspace_catalog_item_form_route.dart';
+import '../workspace_client_form/workspace_client_form_route.dart';
+import '../workspace_invoice_danfse/workspace_invoice_danfse_route.dart';
+import '../workspace_financial_record_details/workspace_financial_record_details_route.dart';
+import '../analytics_prototype/analytics_prototype_route.dart';
+import '../animations_prototype/animations_prototype_route.dart';
+import '../pricing_prototype/pricing_prototype_route.dart';
+import '../site_prototype/site_prototype_route.dart';
+import '../prototypes/prototypes_route.dart';
+import '../workspace_session/workspace_session_route.dart';
+import '../workspace_invoice_details/workspace_invoice_details_route.dart';
+import '../workspace_invoice_issuing/workspace_invoice_issuing_route.dart';
 import '../workspace_legal_entity_form/workspace_legal_entity_form_route.dart';
 import '../workspace_member_addition/workspace_member_addition_route.dart';
+import '../workspace_product_stock/workspace_product_stock_route.dart';
 import '../workspace_shell/workspace_shell_route.dart';
 import '../workspace_shell/workspace_unknown_module_route.dart';
 import '../workspaces/workspaces_route.dart';
@@ -68,6 +81,66 @@ class AppRoutes {
         ),
         CustomGoRoute(
           config: WorkspaceLegalEntityEditionRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceClientCreationRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceClientEditionRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceCatalogItemCreationRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceCatalogItemEditionRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceProductStockRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceInvoiceIssuingRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: PrototypesRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: PricingPrototypeRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: AnimationsPrototypeRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: SitePrototypeRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: AnalyticsPrototypeRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceSessionRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceFinancialRecordDetailsRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceInvoiceDetailsRouteConfig(),
+          redirect: redirectSignedOutToSignIn,
+        ),
+        CustomGoRoute(
+          config: WorkspaceInvoiceDanfseRouteConfig(),
           redirect: redirectSignedOutToSignIn,
         ),
         WorkspaceShellRoutes(redirect: redirectSignedOutToSignIn).route,

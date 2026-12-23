@@ -31,6 +31,7 @@ class WorkspaceLegalEntityFormRandomFillButton extends StatelessWidget {
     store.complementController.text = address.complement;
     store.districtController.text = address.district;
     store.cityController.text = address.city;
+    store.municipalityCodeController.text = address.municipalityCode;
     store.stateController.text = address.state;
   }
 

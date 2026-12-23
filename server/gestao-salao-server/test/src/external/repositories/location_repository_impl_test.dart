@@ -128,7 +128,11 @@ void main() {
       'then it is saved clean, without a default PJ', () async {
     answerCanManage(true);
     when(
-      () => datasource.insert(workspaceId, savedParams),
+      () => datasource.insert(
+        workspaceId,
+        savedParams,
+        changedByUserId: any(named: 'changedByUserId'),
+      ),
     ).thenAnswer((_) async => savedLocation);
 
     final result = await repository.create(
@@ -152,7 +156,13 @@ void main() {
     );
 
     expect(result.failure, isA<WorkspaceAccessDeniedFailure>());
-    verifyNever(() => datasource.insert(any(), any()));
+    verifyNever(
+      () => datasource.insert(
+        any(),
+        any(),
+        changedByUserId: any(named: 'changedByUserId'),
+      ),
+    );
   });
 
   test('given a default PJ of another workspace '
@@ -182,7 +192,13 @@ void main() {
     );
 
     expect(result.failure, isA<InvalidLocationParamsFailure>());
-    verifyNever(() => datasource.insert(any(), any()));
+    verifyNever(
+      () => datasource.insert(
+        any(),
+        any(),
+        changedByUserId: any(named: 'changedByUserId'),
+      ),
+    );
   });
 
   test('given a location that is not in the workspace '

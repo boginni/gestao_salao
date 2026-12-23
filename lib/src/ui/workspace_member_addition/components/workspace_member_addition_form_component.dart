@@ -63,6 +63,16 @@ class WorkspaceMemberAdditionFormComponent extends StatelessWidget {
                 decoration: InputDecoration(labelText: l10n.email),
                 validator: (email) => validateEmail(email, l10n),
               ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: store.nameController,
+                enabled: !store.isSaving,
+                textCapitalization: TextCapitalization.words,
+                decoration: InputDecoration(
+                  labelText: l10n.name_optional,
+                  helperText: l10n.their_email_is_used_when_left_empty,
+                ),
+              ),
               const SizedBox(height: 24),
               Text(l10n.role, style: theme.textTheme.titleSmall),
               const SizedBox(height: 8),
@@ -78,7 +88,7 @@ class WorkspaceMemberAdditionFormComponent extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                l10n.administrators_manage_members_workers_use_the_modules,
+                l10n.administrators_also_add_members_professionals_use_the_rest,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),

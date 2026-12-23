@@ -1,0 +1,16 @@
+name: file_bucket_core
+description: "What a file bucket does for its callers: signed upload and download URLs and deletion, whatever the provider. No I/O."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.11.0
+
+resolution: workspace
+
+dependencies:
+  error_handler_with_result:
+    path: ../../../../../feature_support_lib/packages/error_handler_with_result
+
+dev_dependencies:
+  test: ^1.25.6

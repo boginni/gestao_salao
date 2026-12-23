@@ -11,6 +11,7 @@ class LegalEntityJsonFormat {
       'legalName': legalEntity.legalName,
       'tradeName': legalEntity.tradeName,
       'municipalRegistration': legalEntity.municipalRegistration,
+      'municipalityCode': legalEntity.municipalityCode,
       'taxRegime': legalEntity.taxRegime.name,
       'address': addressToJson(legalEntity.address),
     };

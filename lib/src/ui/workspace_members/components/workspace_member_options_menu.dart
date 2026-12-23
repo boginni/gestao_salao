@@ -49,7 +49,7 @@ class WorkspaceMemberOptionsMenu extends StatelessWidget {
           MenuItemButton(
             leadingIcon: const Icon(Icons.badge_outlined),
             onPressed: () => onChangeRole(MemberRoleEnum.worker),
-            child: Text(l10n.make_worker),
+            child: Text(l10n.make_professional),
           ),
         MenuItemButton(
           leadingIcon: const Icon(Icons.person_remove_outlined),

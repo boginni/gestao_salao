@@ -29,6 +29,8 @@ class WorkspaceLegalEntityFormStore extends ChangeNotifier
 
   final municipalRegistrationController = TextEditingController();
 
+  final municipalityCodeController = TextEditingController();
+
   final postalCodeController = TextEditingController();
 
   final streetController = TextEditingController();
@@ -48,6 +50,7 @@ class WorkspaceLegalEntityFormStore extends ChangeNotifier
     legalNameController,
     tradeNameController,
     municipalRegistrationController,
+    municipalityCodeController,
     postalCodeController,
     streetController,
     numberController,

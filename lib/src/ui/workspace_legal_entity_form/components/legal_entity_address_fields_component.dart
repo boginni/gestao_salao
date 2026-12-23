@@ -18,6 +18,7 @@ class LegalEntityAddressFieldsComponent extends StatelessWidget {
 
   static final _nonDigits = RegExp(r'\D');
   static final _stateShape = RegExp(r'^[A-Za-z]{2}$');
+  static final _municipalityCodeShape = RegExp(r'^[0-9]{7}$');
 
   String? validateRequired(String? text, AppLocalizations l10n) {
     final isEmpty = (text ?? '').trim().isEmpty;
@@ -29,6 +30,17 @@ class LegalEntityAddressFieldsComponent extends StatelessWidget {
     final digits = (postalCode ?? '').replaceAll(_nonDigits, '');
 
     return digits.length == 8 ? null : l10n.enter_the_8_digits_of_the_cep;
+  }
+
+  String? validateMunicipalityCode(
+    String? municipalityCode,
+    AppLocalizations l10n,
+  ) {
+    final digits = (municipalityCode ?? '').replaceAll(_nonDigits, '');
+    final isValidOrEmpty =
+        digits.isEmpty || _municipalityCodeShape.hasMatch(digits);
+
+    return isValidOrEmpty ? null : l10n.enter_the_7_digits_of_the_ibge_code;
   }
 
   String? validateState(String? state, AppLocalizations l10n) {
@@ -82,6 +94,18 @@ class LegalEntityAddressFieldsComponent extends StatelessWidget {
             decoration: InputDecoration(labelText: l10n.district),
             validator: (district) => validateRequired(district, l10n),
           ),
+        ),
+        TextFormField(
+          controller: store.municipalityCodeController,
+          enabled: isEnabled,
+          keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(
+            labelText: l10n.ibge_city_code_optional,
+            helperText: l10n.needed_to_issue_invoices,
+          ),
+          validator: (municipalityCode) =>
+              validateMunicipalityCode(municipalityCode, l10n),
         ),
         TextFormField(
           controller: store.streetController,

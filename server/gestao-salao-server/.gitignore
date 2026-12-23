@@ -3,3 +3,4 @@
 service-account*.json
 build/
 dist/
+files/

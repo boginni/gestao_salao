@@ -32,6 +32,11 @@ class ServerSettingsReader {
       firebaseProjectId: firebaseProjectId,
       firebaseServiceAccountFile: firebaseServiceAccountFile,
       allowedOrigin: environment['ALLOWED_ORIGIN'] ?? '*',
+      invoiceGatewayUrl:
+          environment['INVOICE_GATEWAY_URL'] ?? 'http://127.0.0.1:8090',
+      invoiceGatewayApiKey: environment['INVOICE_GATEWAY_API_KEY'] ?? '',
+      fileBucketUrl: environment['FILE_BUCKET_URL'] ?? 'http://127.0.0.1:8070',
+      fileBucketSigningKey: environment['FILE_BUCKET_SIGNING_KEY'] ?? '',
     );
   }
 }

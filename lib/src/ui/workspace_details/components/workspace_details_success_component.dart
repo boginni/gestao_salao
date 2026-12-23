@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/dto/entities/workspace_entity.dart';
 import '../../../domain/failures/workspace_access_denied_failure.dart';
+import '../../../domain/failures/workspace_has_invoices_failure.dart';
 
 class WorkspaceDetailsSuccessComponent extends StatelessWidget {
   const WorkspaceDetailsSuccessComponent({
@@ -31,7 +32,13 @@ class WorkspaceDetailsSuccessComponent extends StatelessWidget {
     final theme = Theme.of(context);
     final hasAddress = workspace.address.isNotEmpty;
     final deletionFailure = this.deletionFailure;
-    final isDeletionDenied = deletionFailure is WorkspaceAccessDeniedFailure;
+    final deletionFailureText = switch (deletionFailure) {
+      WorkspaceAccessDeniedFailure() =>
+        l10n.only_the_owner_can_delete_the_workspace,
+      WorkspaceHasInvoicesFailure() =>
+        l10n.a_workspace_that_issued_invoices_cannot_be_deleted,
+      _ => l10n.could_not_delete_the_workspace,
+    };
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -73,9 +80,7 @@ class WorkspaceDetailsSuccessComponent extends StatelessWidget {
         ),
         if (deletionFailure != null)
           Text(
-            isDeletionDenied
-                ? l10n.only_the_owner_can_delete_the_workspace
-                : l10n.could_not_delete_the_workspace,
+            deletionFailureText,
             style: TextStyle(color: theme.colorScheme.error),
           ),
       ],

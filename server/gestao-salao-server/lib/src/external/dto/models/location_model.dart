@@ -25,4 +25,20 @@ class LocationModel extends LocationEntity {
       defaultLegalEntityId: columns['default_legal_entity_id']?.toString(),
     );
   }
+
+  Map<String, dynamic> toChangeData() {
+    return {
+      'name': name,
+      'address': {
+        'postalCode': address.postalCode,
+        'street': address.street,
+        'number': address.number,
+        'complement': address.complement,
+        'district': address.district,
+        'city': address.city,
+        'state': address.state,
+      },
+      'defaultLegalEntityId': defaultLegalEntityId,
+    };
+  }
 }

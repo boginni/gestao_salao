@@ -32,6 +32,11 @@ List<ColorPairRecord> textPairsOf(ColorScheme scheme) {
       scheme.surface,
     ),
     ColorPairRecord(
+      'onSurface/surfaceContainerHighest',
+      scheme.onSurface,
+      scheme.surfaceContainerHighest,
+    ),
+    ColorPairRecord(
       'onSurfaceVariant/surfaceContainerHighest',
       scheme.onSurfaceVariant,
       scheme.surfaceContainerHighest,

@@ -35,6 +35,7 @@ class WorkspaceMemberAdditionController {
 
     if (wasMemberAdded) {
       store.emailController.clear();
+      store.nameController.clear();
       store.additionFailure = null;
       store.state = WorkspaceMemberAdditionStoreState.initial();
     }
@@ -55,7 +56,11 @@ class WorkspaceMemberAdditionController {
 
     final result = await repository.add(
       workspaceId ?? '',
-      AddMemberParams(email: store.emailController.text, role: store.role),
+      AddMemberParams(
+        email: store.emailController.text,
+        name: store.nameController.text,
+        role: store.role,
+      ),
     );
 
     store.isSaving = false;

@@ -9,11 +9,15 @@ class WorkspaceShellAppBar extends StatelessWidget
     super.key,
     required this.workspace,
     required this.onSwitchWorkspace,
+    this.elevation = 4,
   });
 
   final WorkspaceEntity workspace;
 
   final VoidCallback onSwitchWorkspace;
+
+  /// Casts a shadow over the module content below.
+  final double elevation;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -21,8 +25,12 @@ class WorkspaceShellAppBar extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return AppBar(
+      elevation: elevation,
+      scrolledUnderElevation: elevation,
+      shadowColor: colorScheme.shadow,
       title: Text(workspace.name),
       actions: [
         IconButton(

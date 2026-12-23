@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/dto/entities/workspace_entity.dart';
 import '../entities/workspace_module_enum.dart';
+import '../entities/workspace_module_group_enum.dart';
 import 'workspace_navigation_drawer_widget.dart';
 import 'workspace_shell_app_bar.dart';
 
@@ -13,6 +14,8 @@ class WorkspaceShellPhoneComponent extends StatelessWidget {
     required this.moduleContent,
     required this.onSelectModule,
     required this.onSwitchWorkspace,
+    required this.expandedModuleGroups,
+    required this.onModuleGroupExpansionChanged,
   });
 
   final WorkspaceEntity workspace;
@@ -25,6 +28,14 @@ class WorkspaceShellPhoneComponent extends StatelessWidget {
 
   final VoidCallback onSwitchWorkspace;
 
+  final Set<WorkspaceModuleGroupEnum> expandedModuleGroups;
+
+  final void Function(
+    WorkspaceModuleGroupEnum group, {
+    required bool isExpanded,
+  })
+  onModuleGroupExpansionChanged;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,6 +47,8 @@ class WorkspaceShellPhoneComponent extends StatelessWidget {
         workspace: workspace,
         selectedModule: module,
         onSelectModule: onSelectModule,
+        expandedModuleGroups: expandedModuleGroups,
+        onModuleGroupExpansionChanged: onModuleGroupExpansionChanged,
       ),
       body: moduleContent,
     );

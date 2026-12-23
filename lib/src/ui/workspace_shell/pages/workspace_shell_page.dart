@@ -84,6 +84,9 @@ class _WorkspaceShellPageState extends State<WorkspaceShellPage> {
                   moduleContent: widget.moduleContent,
                   onSelectModule: openModule,
                   onSwitchWorkspace: openWorkspaces,
+                  expandedModuleGroups: controller.store.expandedModuleGroups,
+                  onModuleGroupExpansionChanged:
+                      controller.store.setModuleGroupExpanded,
                 );
               },
               tablet: (context) {
@@ -91,28 +94,23 @@ class _WorkspaceShellPageState extends State<WorkspaceShellPage> {
                   workspace: workspace,
                   module: widget.module,
                   moduleContent: widget.moduleContent,
-                  isExtended: false,
                   onSelectModule: openModule,
                   onSwitchWorkspace: openWorkspaces,
+                  expandedModuleGroups: controller.store.expandedModuleGroups,
+                  onModuleGroupExpansionChanged:
+                      controller.store.setModuleGroupExpanded,
                 );
               },
               desktop: (context) {
-                return WorkspaceShellRailComponent(
-                  workspace: workspace,
-                  module: widget.module,
-                  moduleContent: widget.moduleContent,
-                  isExtended: true,
-                  onSelectModule: openModule,
-                  onSwitchWorkspace: openWorkspaces,
-                );
-              },
-              wide: (context) {
                 return WorkspaceShellWideComponent(
                   workspace: workspace,
                   module: widget.module,
                   moduleContent: widget.moduleContent,
                   onSelectModule: openModule,
                   onSwitchWorkspace: openWorkspaces,
+                  expandedModuleGroups: controller.store.expandedModuleGroups,
+                  onModuleGroupExpansionChanged:
+                      controller.store.setModuleGroupExpanded,
                 );
               },
             ),

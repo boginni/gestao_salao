@@ -1,0 +1,1 @@
+enum ClientFormModeEnum { creation, edition }

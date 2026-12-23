@@ -4,13 +4,18 @@ class AddMemberParamsModel extends AddMemberParams {
   const AddMemberParamsModel({
     required super.email,
     required super.role,
+    super.name,
   });
 
   factory AddMemberParamsModel.fromParams(AddMemberParams params) {
-    return AddMemberParamsModel(email: params.email, role: params.role);
+    return AddMemberParamsModel(
+      email: params.email,
+      role: params.role,
+      name: params.name,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return {'email': email, 'role': role.name};
+    return {'email': email, 'name': name, 'role': role.name};
   }
 }

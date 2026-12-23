@@ -8,6 +8,32 @@ class RandomFieldValuesSynthesizer {
   const RandomFieldValuesSynthesizer(
     this.random, {
     this.emailDomain = 'example.com',
+    this.serviceNames = const [
+      'Corte feminino',
+      'Corte masculino',
+      'Escova',
+      'Coloração',
+      'Mechas',
+      'Manicure',
+      'Pedicure',
+      'Design de sobrancelhas',
+      'Hidratação capilar',
+    ],
+    this.productNames = const [
+      'Shampoo hidratante 300 ml',
+      'Condicionador 300 ml',
+      'Máscara capilar 250 g',
+      'Óleo reparador 60 ml',
+      'Esmalte vermelho',
+      'Protetor térmico 200 ml',
+    ],
+    this.itemDescriptions = const [
+      '',
+      'Inclui lavagem',
+      'Para todos os tipos de cabelo',
+      'Duração aproximada de uma hora',
+    ],
+    this.maximumPriceCents = 30000,
     this.firstNames = const [
       'Ana',
       'Beatriz',
@@ -57,6 +83,7 @@ class RandomFieldValuesSynthesizer {
         district: 'Bela Vista',
         city: 'São Paulo',
         state: 'SP',
+        municipalityCode: '3550308',
       ),
       RandomAddressRecord(
         postalCode: '22070011',
@@ -66,6 +93,7 @@ class RandomFieldValuesSynthesizer {
         district: 'Copacabana',
         city: 'Rio de Janeiro',
         state: 'RJ',
+        municipalityCode: '3304557',
       ),
       RandomAddressRecord(
         postalCode: '30130009',
@@ -75,6 +103,7 @@ class RandomFieldValuesSynthesizer {
         district: 'Centro',
         city: 'Belo Horizonte',
         state: 'MG',
+        municipalityCode: '3106200',
       ),
       RandomAddressRecord(
         postalCode: '80020310',
@@ -84,6 +113,7 @@ class RandomFieldValuesSynthesizer {
         district: 'Centro',
         city: 'Curitiba',
         state: 'PR',
+        municipalityCode: '4106902',
       ),
       RandomAddressRecord(
         postalCode: '90020004',
@@ -93,6 +123,7 @@ class RandomFieldValuesSynthesizer {
         district: 'Centro Histórico',
         city: 'Porto Alegre',
         state: 'RS',
+        municipalityCode: '4314902',
       ),
       RandomAddressRecord(
         postalCode: '50050000',
@@ -102,6 +133,7 @@ class RandomFieldValuesSynthesizer {
         district: 'Boa Vista',
         city: 'Recife',
         state: 'PE',
+        municipalityCode: '2611606',
       ),
     ],
   });
@@ -109,6 +141,14 @@ class RandomFieldValuesSynthesizer {
   final Random random;
 
   final String emailDomain;
+
+  final List<String> serviceNames;
+
+  final List<String> productNames;
+
+  final List<String> itemDescriptions;
+
+  final int maximumPriceCents;
 
   final List<String> firstNames;
 
@@ -158,6 +198,25 @@ class RandomFieldValuesSynthesizer {
     return '${salonName()} Beleza ${oneOf(legalNameSuffixes)}';
   }
 
+  String serviceName() {
+    return oneOf(serviceNames);
+  }
+
+  String productName() {
+    return oneOf(productNames);
+  }
+
+  String itemDescription() {
+    return oneOf(itemDescriptions);
+  }
+
+  /// Whole reais from R$ 1 up to [maximumPriceCents], as salons price.
+  int priceCents() {
+    final maximumReais = maximumPriceCents ~/ 100;
+
+    return (random.nextInt(maximumReais) + 1) * 100;
+  }
+
   String municipalRegistration() {
     return digits(8);
   }
@@ -174,6 +233,7 @@ class RandomFieldValuesSynthesizer {
       district: street.district,
       city: street.city,
       state: street.state,
+      municipalityCode: street.municipalityCode,
     );
   }
 

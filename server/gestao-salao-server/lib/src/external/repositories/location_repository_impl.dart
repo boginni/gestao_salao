@@ -73,7 +73,11 @@ class LocationRepositoryImpl implements LocationRepository {
       }
 
       return Result.success(
-        await datasource.insert(workspaceId, normalizedParams),
+        await datasource.insert(
+          workspaceId,
+          normalizedParams,
+          changedByUserId: requestedByUserId,
+        ),
       );
     } catch (e, s) {
       return Result.failureFromCatch(e, s);
@@ -115,7 +119,12 @@ class LocationRepositoryImpl implements LocationRepository {
       }
 
       return Result.success(
-        await datasource.update(workspaceId, locationId, normalizedParams),
+        await datasource.update(
+          workspaceId,
+          locationId,
+          normalizedParams,
+          changedByUserId: requestedByUserId,
+        ),
       );
     } catch (e, s) {
       return Result.failureFromCatch(e, s);

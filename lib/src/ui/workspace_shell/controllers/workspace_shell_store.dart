@@ -2,6 +2,7 @@ import 'package:error_handler_with_result/error_handler_with_result.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../domain/dto/entities/workspace_entity.dart';
+import '../entities/workspace_module_group_enum.dart';
 
 class WorkspaceShellStore extends ChangeNotifier
     implements ValueListenable<WorkspaceShellStoreState> {
@@ -16,6 +17,22 @@ class WorkspaceShellStore extends ChangeNotifier
 
   @override
   WorkspaceShellStoreState get value => _state;
+
+  /// The Menu Drawer's groups the user left open.
+  Set<WorkspaceModuleGroupEnum> _expandedModuleGroups = {};
+
+  Set<WorkspaceModuleGroupEnum> get expandedModuleGroups =>
+      _expandedModuleGroups;
+
+  void setModuleGroupExpanded(
+    WorkspaceModuleGroupEnum group, {
+    required bool isExpanded,
+  }) {
+    _expandedModuleGroups = isExpanded
+        ? {..._expandedModuleGroups, group}
+        : {..._expandedModuleGroups}.difference({group});
+    notifyListeners();
+  }
 }
 
 sealed class WorkspaceShellStoreState {

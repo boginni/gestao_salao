@@ -4,11 +4,13 @@ import '../../domain/dto/entities/workspace_entity.dart';
 import '../../domain/dto/params/create_workspace_params.dart';
 import '../../domain/dto/params/update_workspace_params.dart';
 import '../../domain/failures/workspace_access_denied_failure.dart';
+import '../../domain/failures/workspace_has_invoices_failure.dart';
 import '../dto/models/create_workspace_params_model.dart';
 import '../dto/models/update_workspace_params_model.dart';
 import '../dto/models/workspace_model.dart';
 
-/// Throws `WorkspaceAccessDeniedFailure` from [update] and [delete] as the
+/// Throws `WorkspaceHasInvoicesFailure` from [delete], and
+/// `WorkspaceAccessDeniedFailure` from [update] and [delete], as the
 /// server answers it.
 class WorkspaceDatasource {
   const WorkspaceDatasource(this.dio);
@@ -62,10 +64,16 @@ class WorkspaceDatasource {
         '/workspaces/${Uri.encodeComponent(workspaceId)}',
       );
     } on DioException catch (error) {
-      final isForbidden = error.response?.statusCode == 403;
+      final statusCode = error.response?.statusCode;
+      final isForbidden = statusCode == 403;
+      final hasInvoices = statusCode == 409;
 
       if (isForbidden) {
         throw WorkspaceAccessDeniedFailure(error.stackTrace);
+      }
+
+      if (hasInvoices) {
+        throw WorkspaceHasInvoicesFailure(error.stackTrace);
       }
 
       rethrow;

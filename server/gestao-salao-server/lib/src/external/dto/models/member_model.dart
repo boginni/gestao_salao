@@ -15,4 +15,8 @@ class MemberModel extends MemberEntity {
       role: MemberRoleEnum.values.byName(columns['role'] as String),
     );
   }
+
+  Map<String, dynamic> toChangeData() {
+    return {'userId': userId, 'email': email, 'role': role.name};
+  }
 }

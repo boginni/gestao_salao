@@ -7,11 +7,39 @@ import 'package:get_it/get_it.dart';
 import 'package:feature_auth_sandbox/feature_auth_sandbox.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../domain/repositories/session_repository.dart';
+import '../../external/datasources/session_datasource.dart';
+import '../../external/repositories/session_repository_impl.dart';
+import '../../domain/repositories/file_picker_repository.dart';
+import '../../domain/repositories/file_repository.dart';
+import '../../external/datasources/bucket_upload_datasource.dart';
+import '../../external/datasources/file_datasource.dart';
+import '../../external/datasources/file_picker_datasource.dart';
+import '../../external/repositories/file_picker_repository_impl.dart';
+import '../../external/repositories/file_repository_impl.dart';
 import '../../domain/environment_settings.dart';
+import '../../domain/repositories/financial_record_repository.dart';
+import '../../external/datasources/financial_record_datasource.dart';
+import '../../external/repositories/financial_record_repository_impl.dart';
+import '../../domain/repositories/price_table_repository.dart';
+import '../../domain/repositories/stock_movement_repository.dart';
+import '../../external/datasources/price_table_datasource.dart';
+import '../../external/datasources/stock_movement_datasource.dart';
+import '../../external/repositories/price_table_repository_impl.dart';
+import '../../external/repositories/stock_movement_repository_impl.dart';
 import '../../domain/repositories/member_repository.dart';
 import '../../external/repositories/legal_entity_repository_impl.dart';
 import '../../external/datasources/legal_entity_datasource.dart';
 import '../../domain/repositories/legal_entity_repository.dart';
+import '../../domain/repositories/client_repository.dart';
+import '../../domain/repositories/invoice_repository.dart';
+import '../../external/datasources/invoice_datasource.dart';
+import '../../external/repositories/invoice_repository_impl.dart';
+import '../../domain/repositories/catalog_item_repository.dart';
+import '../../external/datasources/client_datasource.dart';
+import '../../external/datasources/catalog_item_datasource.dart';
+import '../../external/repositories/client_repository_impl.dart';
+import '../../external/repositories/catalog_item_repository_impl.dart';
 import '../../domain/repositories/workspace_repository.dart';
 import '../../external/datasources/member_datasource.dart';
 import '../../external/datasources/workspace_datasource.dart';
@@ -125,6 +153,58 @@ class AppDependencies {
     i.registerFactory<LegalEntityRepository>(
       () => LegalEntityRepositoryImpl(i.get()),
     );
+
+    i.registerFactory(() => ClientDatasource(i.get()));
+
+    i.registerFactory<ClientRepository>(() => ClientRepositoryImpl(i.get()));
+
+    i.registerFactory(() => CatalogItemDatasource(i.get()));
+
+    i.registerFactory<CatalogItemRepository>(
+      () => CatalogItemRepositoryImpl(i.get()),
+    );
+
+    i.registerFactory(() => PriceTableDatasource(i.get()));
+
+    i.registerFactory<PriceTableRepository>(
+      () => PriceTableRepositoryImpl(i.get(), i.get()),
+    );
+
+    i.registerFactory(() => StockMovementDatasource(i.get()));
+
+    i.registerFactory<StockMovementRepository>(
+      () => StockMovementRepositoryImpl(i.get(), i.get()),
+    );
+
+    i.registerFactory(() => FinancialRecordDatasource(i.get()));
+
+    i.registerFactory<FinancialRecordRepository>(
+      () => FinancialRecordRepositoryImpl(i.get()),
+    );
+
+    i.registerFactory(() => SessionDatasource(i.get()));
+
+    i.registerFactory<SessionRepository>(
+      () => SessionRepositoryImpl(i.get()),
+    );
+
+    i.registerFactory(() => FileDatasource(i.get()));
+
+    i.registerFactory(() => BucketUploadDatasource(Dio()));
+
+    i.registerFactory<FileRepository>(
+      () => FileRepositoryImpl(i.get(), i.get()),
+    );
+
+    i.registerFactory(() => const FilePickerDatasource());
+
+    i.registerFactory<FilePickerRepository>(
+      () => FilePickerRepositoryImpl(i.get()),
+    );
+
+    i.registerFactory(() => InvoiceDatasource(i.get()));
+
+    i.registerFactory<InvoiceRepository>(() => InvoiceRepositoryImpl(i.get()));
 
     i.registerFactory<WorkspaceRepository>(
       () => WorkspaceRepositoryImpl(i.get()),

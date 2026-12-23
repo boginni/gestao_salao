@@ -24,6 +24,8 @@ class WorkspaceMemberAdditionStore extends ChangeNotifier
 
   final emailController = TextEditingController();
 
+  final nameController = TextEditingController();
+
   MemberRoleEnum _role = MemberRoleEnum.worker;
 
   MemberRoleEnum get role => _role;
@@ -55,6 +57,7 @@ class WorkspaceMemberAdditionStore extends ChangeNotifier
   @override
   void dispose() {
     emailController.dispose();
+    nameController.dispose();
     super.dispose();
   }
 }

@@ -6,8 +6,11 @@ enum WorkspaceModuleEnum {
   clients,
   services,
   products,
-  workers,
-  financial,
+  priceTables,
+  professionals,
+  financialRecords,
+  invoices,
+  stockMovements,
   admin,
   account,
   settings;

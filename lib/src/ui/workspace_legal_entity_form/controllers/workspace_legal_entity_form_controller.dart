@@ -95,6 +95,7 @@ class WorkspaceLegalEntityFormController {
     store.tradeNameController.text = legalEntity.tradeName;
     store.municipalRegistrationController.text =
         legalEntity.municipalRegistration;
+    store.municipalityCodeController.text = legalEntity.municipalityCode;
     store.taxRegime = legalEntity.taxRegime;
     store.postalCodeController.text = address.postalCode;
     store.streetController.text = address.street;
@@ -111,6 +112,7 @@ class WorkspaceLegalEntityFormController {
       legalName: store.legalNameController.text,
       tradeName: store.tradeNameController.text,
       municipalRegistration: store.municipalRegistrationController.text,
+      municipalityCode: store.municipalityCodeController.text,
       taxRegime: store.taxRegime,
       address: AddressEntity(
         postalCode: store.postalCodeController.text,

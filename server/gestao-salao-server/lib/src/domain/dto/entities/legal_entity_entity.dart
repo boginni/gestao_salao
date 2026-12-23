@@ -9,6 +9,7 @@ class LegalEntityEntity {
     required this.legalName,
     required this.tradeName,
     required this.municipalRegistration,
+    required this.municipalityCode,
     required this.taxRegime,
     required this.address,
   });
@@ -27,6 +28,10 @@ class LegalEntityEntity {
   /// The inscrição municipal, which NFS-e needs; may be empty for now.
   final String municipalRegistration;
 
+  /// The city's seven-digit IBGE code, which NFS-e needs; may be empty for
+  /// now, and the invoice is then rejected.
+  final String municipalityCode;
+
   final TaxRegimeEnum taxRegime;
 
   /// Where the CNPJ is registered.
@@ -40,6 +45,7 @@ class LegalEntityEntity {
       other.legalName == legalName &&
       other.tradeName == tradeName &&
       other.municipalRegistration == municipalRegistration &&
+      other.municipalityCode == municipalityCode &&
       other.taxRegime == taxRegime &&
       other.address == address;
 
@@ -50,6 +56,7 @@ class LegalEntityEntity {
     legalName,
     tradeName,
     municipalRegistration,
+    municipalityCode,
     taxRegime,
     address,
   );

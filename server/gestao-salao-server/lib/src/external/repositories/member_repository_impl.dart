@@ -50,6 +50,8 @@ class MemberRepositoryImpl implements MemberRepository {
     required String requestedByUserId,
   }) async {
     final email = params.email.trim().toLowerCase();
+    final typedName = params.name.trim();
+    final personName = typedName.isEmpty ? email : typedName;
     final role = params.role;
     final isEmailValid = email.contains('@') && !email.contains(' ');
     final isRoleAllowed = role != null && role.canBeGivenToNewMembers;
@@ -93,6 +95,8 @@ class MemberRepositoryImpl implements MemberRepository {
         workspaceId,
         userId: userId,
         role: role,
+        personName: personName,
+        changedByUserId: requestedByUserId,
       );
 
       if (member == null) {
@@ -153,6 +157,7 @@ class MemberRepositoryImpl implements MemberRepository {
           workspaceId,
           userId: memberUserId,
           role: role,
+          changedByUserId: requestedByUserId,
         ),
       );
     } catch (e, s) {
@@ -191,7 +196,11 @@ class MemberRepositoryImpl implements MemberRepository {
         );
       }
 
-      await memberDatasource.deleteMember(workspaceId, userId: memberUserId);
+      await memberDatasource.deleteMember(
+        workspaceId,
+        userId: memberUserId,
+        changedByUserId: requestedByUserId,
+      );
 
       return const Result.success();
     } catch (e, s) {

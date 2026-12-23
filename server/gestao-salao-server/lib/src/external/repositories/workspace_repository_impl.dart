@@ -5,17 +5,25 @@ import '../../domain/dto/entities/member_role_enum.dart';
 import '../../domain/dto/params/create_workspace_params.dart';
 import '../../domain/dto/params/update_workspace_params.dart';
 import '../../domain/failures/workspace_access_denied_failure.dart';
+import '../../domain/failures/workspace_has_invoices_failure.dart';
 import '../../domain/failures/workspace_name_is_empty_failure.dart';
 import '../../domain/repositories/workspace_repository.dart';
+import '../datasources/postgres_invoice_datasource.dart';
 import '../datasources/postgres_member_datasource.dart';
 import '../datasources/postgres_workspace_datasource.dart';
 
 class WorkspaceRepositoryImpl implements WorkspaceRepository {
-  const WorkspaceRepositoryImpl(this.datasource, this.memberDatasource);
+  const WorkspaceRepositoryImpl(
+    this.datasource,
+    this.memberDatasource,
+    this.invoiceDatasource,
+  );
 
   final PostgresWorkspaceDatasource datasource;
 
   final PostgresMemberDatasource memberDatasource;
+
+  final PostgresInvoiceDatasource invoiceDatasource;
 
   @override
   Future<Result<List<WorkspaceEntity>>> findByMember(String userId) async {
@@ -78,7 +86,11 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
       }
 
       return Result.success(
-        await datasource.update(workspaceId, trimmedParams),
+        await datasource.update(
+          workspaceId,
+          trimmedParams,
+          changedByUserId: requestedByUserId,
+        ),
       );
     } catch (e, s) {
       return Result.failureFromCatch(e, s);
@@ -99,6 +111,14 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
 
       if (isOwner == false) {
         return Result.failure(WorkspaceAccessDeniedFailure(StackTrace.current));
+      }
+
+      final hasInvoices = await invoiceDatasource.existsInWorkspace(
+        workspaceId,
+      );
+
+      if (hasInvoices) {
+        return Result.failure(WorkspaceHasInvoicesFailure(StackTrace.current));
       }
 
       await datasource.delete(workspaceId);

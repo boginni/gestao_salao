@@ -39,6 +39,7 @@ void main() {
         legalName: ' Salão Exemplo Ltda ',
         tradeName: 'Salão Exemplo',
         municipalRegistration: '',
+        municipalityCode: '3550308',
         taxRegime: TaxRegimeEnum.simplesNacional,
         address: AddressEntity(
           postalCode: '01310-100',
@@ -66,6 +67,7 @@ void main() {
       legalName: 'Salão Exemplo Ltda',
       tradeName: '',
       municipalRegistration: '',
+      municipalityCode: '3550308',
       taxRegime: null,
       address: testAddress,
     );

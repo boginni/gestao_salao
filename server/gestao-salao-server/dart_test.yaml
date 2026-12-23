@@ -1,0 +1,3 @@
+tags:
+  postgres:
+    description: Runs against a real Postgres (the `test` schema of the database in `.env`). Skip with `dart test -x postgres`.

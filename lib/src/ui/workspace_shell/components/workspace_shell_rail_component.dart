@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/dto/entities/workspace_entity.dart';
 import '../entities/workspace_module_enum.dart';
+import '../entities/workspace_module_group_enum.dart';
 import '../extensions/workspace_module_enum_extensions.dart';
+import 'workspace_navigation_drawer_widget.dart';
 import 'workspace_shell_app_bar.dart';
 
 class WorkspaceShellRailComponent extends StatelessWidget {
@@ -12,9 +14,10 @@ class WorkspaceShellRailComponent extends StatelessWidget {
     required this.workspace,
     required this.module,
     required this.moduleContent,
-    required this.isExtended,
     required this.onSelectModule,
     required this.onSwitchWorkspace,
+    required this.expandedModuleGroups,
+    required this.onModuleGroupExpansionChanged,
   });
 
   final WorkspaceEntity workspace;
@@ -23,11 +26,17 @@ class WorkspaceShellRailComponent extends StatelessWidget {
 
   final Widget moduleContent;
 
-  final bool isExtended;
-
   final ValueChanged<WorkspaceModuleEnum> onSelectModule;
 
   final VoidCallback onSwitchWorkspace;
+
+  final Set<WorkspaceModuleGroupEnum> expandedModuleGroups;
+
+  final void Function(
+    WorkspaceModuleGroupEnum group, {
+    required bool isExpanded,
+  })
+  onModuleGroupExpansionChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +48,19 @@ class WorkspaceShellRailComponent extends StatelessWidget {
         workspace: workspace,
         onSwitchWorkspace: onSwitchWorkspace,
       ),
+      drawer: WorkspaceNavigationDrawerWidget(
+        workspace: workspace,
+        selectedModule: module,
+        onSelectModule: onSelectModule,
+        expandedModuleGroups: expandedModuleGroups,
+        onModuleGroupExpansionChanged: onModuleGroupExpansionChanged,
+      ),
       body: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           NavigationRail(
-            extended: isExtended,
             scrollable: true,
-            labelType: isExtended
-                ? NavigationRailLabelType.none
-                : NavigationRailLabelType.all,
+            labelType: NavigationRailLabelType.all,
             selectedIndex: modules.indexOf(module),
             onDestinationSelected: (index) => onSelectModule(modules[index]),
             destinations: [

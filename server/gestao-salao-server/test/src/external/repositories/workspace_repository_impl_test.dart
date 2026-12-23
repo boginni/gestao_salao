@@ -3,6 +3,7 @@ import 'package:gestao_salao_server/src/domain/dto/entities/workspace_entity.dar
 import 'package:gestao_salao_server/src/domain/dto/params/update_workspace_params.dart';
 import 'package:gestao_salao_server/src/domain/failures/workspace_access_denied_failure.dart';
 import 'package:gestao_salao_server/src/domain/failures/workspace_name_is_empty_failure.dart';
+import 'package:gestao_salao_server/src/external/datasources/postgres_invoice_datasource.dart';
 import 'package:gestao_salao_server/src/external/datasources/postgres_member_datasource.dart';
 import 'package:gestao_salao_server/src/external/datasources/postgres_workspace_datasource.dart';
 import 'package:gestao_salao_server/src/external/repositories/workspace_repository_impl.dart';
@@ -15,11 +16,15 @@ class MockPostgresWorkspaceDatasource extends Mock
 class MockPostgresMemberDatasource extends Mock
     implements PostgresMemberDatasource {}
 
+class MockPostgresInvoiceDatasource extends Mock
+    implements PostgresInvoiceDatasource {}
+
 void main() {
   const workspaceId = 'workspace-id';
 
   late MockPostgresWorkspaceDatasource workspaceDatasource;
   late MockPostgresMemberDatasource memberDatasource;
+  late MockPostgresInvoiceDatasource invoiceDatasource;
   late WorkspaceRepositoryImpl repository;
 
   setUpAll(() {
@@ -29,7 +34,15 @@ void main() {
   setUp(() {
     workspaceDatasource = MockPostgresWorkspaceDatasource();
     memberDatasource = MockPostgresMemberDatasource();
-    repository = WorkspaceRepositoryImpl(workspaceDatasource, memberDatasource);
+    invoiceDatasource = MockPostgresInvoiceDatasource();
+    when(
+      () => invoiceDatasource.existsInWorkspace(any()),
+    ).thenAnswer((_) async => false);
+    repository = WorkspaceRepositoryImpl(
+      workspaceDatasource,
+      memberDatasource,
+      invoiceDatasource,
+    );
   });
 
   test('given an admin '
@@ -73,7 +86,13 @@ void main() {
     when(
       () => memberDatasource.canManageMembers(workspaceId, userId: 'admin-id'),
     ).thenAnswer((_) async => true);
-    when(() => workspaceDatasource.update(workspaceId, any())).thenAnswer(
+    when(
+      () => workspaceDatasource.update(
+        workspaceId,
+        any(),
+        changedByUserId: any(named: 'changedByUserId'),
+      ),
+    ).thenAnswer(
       (_) async => const WorkspaceEntity(
         id: workspaceId,
         name: 'Downtown',
@@ -89,7 +108,11 @@ void main() {
 
     final sentParams =
         verify(
-              () => workspaceDatasource.update(workspaceId, captureAny()),
+              () => workspaceDatasource.update(
+                workspaceId,
+                captureAny(),
+                changedByUserId: 'admin-id',
+              ),
             ).captured.single
             as UpdateWorkspaceParams;
 

@@ -44,6 +44,9 @@ packages/
   app_l10n/            # ARB files (en, pt, es, fr) + generated localizations
 server/
   gestao-salao-server/ # Dart API over Postgres (see its README.md)
+  invoice-gateway-server/ # issues NFS-e (a fake national authority for now)
+  file-bucket-server/  # self-hosted file bucket with signed URLs
+  trinks-import/       # read-only import from Trinks into the database
 test/                  # tests mirroring lib/src
 ```
 

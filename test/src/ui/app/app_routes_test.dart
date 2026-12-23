@@ -38,4 +38,42 @@ void main() {
       expect(unknownModulePathIndex, greaterThan(modulePathIndex));
     },
   );
+
+  test('given the invoices module and an invoice of it '
+      'when their addresses are matched '
+      'then each opens its own route', () {
+    final router = AppRoutes(MockAuthSessionRepository()).routes;
+
+    final moduleMatch = router.configuration.findMatch(
+      Uri.parse('/workspaces/workspace-id/invoices'),
+    );
+    final invoiceMatch = router.configuration.findMatch(
+      Uri.parse('/workspaces/workspace-id/invoices/invoice-id'),
+    );
+
+    expect(moduleMatch.fullPath, '/workspaces/:workspaceId/invoices');
+    expect(
+      invoiceMatch.fullPath,
+      '/workspaces/:workspaceId/invoices/:invoiceId',
+    );
+  });
+
+  test('given the money in and out module and a record of it '
+      'when their addresses are matched '
+      'then each opens its own route', () {
+    final router = AppRoutes(MockAuthSessionRepository()).routes;
+
+    final moduleMatch = router.configuration.findMatch(
+      Uri.parse('/workspaces/workspace-id/financialRecords'),
+    );
+    final recordMatch = router.configuration.findMatch(
+      Uri.parse('/workspaces/workspace-id/financial-records/record-id'),
+    );
+
+    expect(moduleMatch.fullPath, '/workspaces/:workspaceId/financialRecords');
+    expect(
+      recordMatch.fullPath,
+      '/workspaces/:workspaceId/financial-records/:recordId',
+    );
+  });
 }

@@ -1,4 +1,5 @@
 import '../../../domain/failures/workspace_access_denied_failure.dart';
+import '../../../domain/failures/workspace_has_invoices_failure.dart';
 import '../../../domain/repositories/workspace_repository.dart';
 import 'workspace_details_store.dart';
 
@@ -53,9 +54,11 @@ class WorkspaceDetailsController {
     if (result.isFailure) {
       store.deletionFailure = result.failure;
 
-      final isAccessDenied = result.failure is WorkspaceAccessDeniedFailure;
+      final isExpected =
+          result.failure is WorkspaceAccessDeniedFailure ||
+          result.failure is WorkspaceHasInvoicesFailure;
 
-      if (isAccessDenied) {
+      if (isExpected) {
         return;
       }
 

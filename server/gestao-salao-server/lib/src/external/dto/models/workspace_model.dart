@@ -14,4 +14,8 @@ class WorkspaceModel extends WorkspaceEntity {
       address: columns['address'] as String,
     );
   }
+
+  Map<String, dynamic> toChangeData() {
+    return {'name': name, 'address': address};
+  }
 }

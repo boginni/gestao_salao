@@ -1,0 +1,1 @@
+enum StockMovementDirectionEnum { incoming, outgoing }

@@ -8,6 +8,7 @@ class LegalEntityParams {
     required this.legalName,
     required this.tradeName,
     required this.municipalRegistration,
+    required this.municipalityCode,
     required this.taxRegime,
     required this.address,
   });
@@ -19,6 +20,8 @@ class LegalEntityParams {
   final String tradeName;
 
   final String municipalRegistration;
+
+  final String municipalityCode;
 
   /// Null when none was chosen, which is invalid.
   final TaxRegimeEnum? taxRegime;
@@ -32,6 +35,7 @@ class LegalEntityParams {
       other.legalName == legalName &&
       other.tradeName == tradeName &&
       other.municipalRegistration == municipalRegistration &&
+      other.municipalityCode == municipalityCode &&
       other.taxRegime == taxRegime &&
       other.address == address;
 
@@ -41,6 +45,7 @@ class LegalEntityParams {
     legalName,
     tradeName,
     municipalRegistration,
+    municipalityCode,
     taxRegime,
     address,
   );

@@ -5,6 +5,7 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
 import '../../domain/failures/workspace_access_denied_failure.dart';
+import '../../domain/failures/workspace_has_invoices_failure.dart';
 import '../../domain/failures/workspace_name_is_empty_failure.dart';
 import '../../domain/repositories/workspace_repository.dart';
 import '../extensions/request_extensions.dart';
@@ -124,6 +125,7 @@ class WorkspacesController {
   Response _expectedFailureResponse(Failure failure) {
     return switch (failure) {
       WorkspaceAccessDeniedFailure() => Response.forbidden(''),
+      WorkspaceHasInvoicesFailure() => Response(409),
       WorkspaceNameIsEmptyFailure() => Response.badRequest(),
       _ => failure.throwError(),
     };

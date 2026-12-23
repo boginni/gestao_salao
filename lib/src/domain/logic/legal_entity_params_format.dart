@@ -2,7 +2,8 @@ import '../dto/entities/address_entity.dart';
 import '../dto/params/legal_entity_params.dart';
 import 'cnpj_format.dart';
 
-/// Cleans what was typed and says whether it can be saved.
+/// Cleans what was typed and says whether it can be saved. The municipality
+/// code may be empty, or seven digits.
 class LegalEntityParamsFormat {
   const LegalEntityParamsFormat({this.cnpjFormat = const CnpjFormat()});
 
@@ -11,6 +12,7 @@ class LegalEntityParamsFormat {
   static final _nonDigits = RegExp(r'\D');
   static final _postalCodeShape = RegExp(r'^[0-9]{8}$');
   static final _stateShape = RegExp(r'^[A-Z]{2}$');
+  static final _municipalityCodeShape = RegExp(r'^[0-9]{7}$');
 
   LegalEntityParams normalize(LegalEntityParams params) {
     final address = params.address;
@@ -20,6 +22,7 @@ class LegalEntityParamsFormat {
       legalName: params.legalName.trim(),
       tradeName: params.tradeName.trim(),
       municipalRegistration: params.municipalRegistration.trim(),
+      municipalityCode: params.municipalityCode.replaceAll(_nonDigits, ''),
       taxRegime: params.taxRegime,
       address: AddressEntity(
         postalCode: address.postalCode.replaceAll(_nonDigits, ''),
@@ -47,11 +50,17 @@ class LegalEntityParamsFormat {
         address.district.isNotEmpty &&
         address.city.isNotEmpty;
 
+    final municipalityCode = params.municipalityCode;
+    final hasValidMunicipalityCode =
+        municipalityCode.isEmpty ||
+        _municipalityCodeShape.hasMatch(municipalityCode);
+
     return hasValidCnpj &&
         hasLegalName &&
         hasTaxRegime &&
         hasValidPostalCode &&
         hasValidState &&
-        hasRequiredAddressFields;
+        hasRequiredAddressFields &&
+        hasValidMunicipalityCode;
   }
 }

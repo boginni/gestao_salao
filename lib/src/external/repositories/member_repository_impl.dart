@@ -28,6 +28,7 @@ class MemberRepositoryImpl implements MemberRepository {
   ) async {
     final normalizedParams = AddMemberParams(
       email: params.email.trim().toLowerCase(),
+      name: params.name.trim(),
       role: params.role,
     );
 

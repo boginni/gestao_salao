@@ -8,6 +8,7 @@ class RandomAddressRecord {
     required this.district,
     required this.city,
     required this.state,
+    required this.municipalityCode,
   });
 
   /// Eight digits, no dash.
@@ -24,6 +25,9 @@ class RandomAddressRecord {
   final String city;
 
   final String state;
+
+  /// The city's seven-digit IBGE code.
+  final String municipalityCode;
 
   /// `Avenida Paulista, 1000 - Bela Vista, São Paulo - SP`, for one-line
   /// address fields.

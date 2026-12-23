@@ -1,5 +1,6 @@
 import 'package:error_handler_with_result/error_handler_with_result.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../domain/dto/entities/legal_entity_entity.dart';
 
@@ -15,8 +16,16 @@ class WorkspaceLegalEntitiesStore extends ChangeNotifier
     notifyListeners();
   }
 
+  final cardsScrollController = ScrollController();
+
   @override
   WorkspaceLegalEntitiesStoreState get value => _state;
+
+  @override
+  void dispose() {
+    cardsScrollController.dispose();
+    super.dispose();
+  }
 }
 
 sealed class WorkspaceLegalEntitiesStoreState {

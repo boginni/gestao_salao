@@ -101,7 +101,6 @@
   "clients": "Clients",
   "services": "Services",
   "products": "Products",
-  "workers": "Workers",
   "financial": "Financial",
   "admin": "Admin",
   "this_page_address_is_not_valid": "This page address is not valid",
@@ -122,7 +121,6 @@
   "role": "Role",
   "owner": "Owner",
   "administrator": "Administrator",
-  "worker": "Worker",
   "only_owners_and_administrators_can_manage_members": "Only this workspace's owners and administrators can see and add members.",
   "could_not_load_the_members": "Could not load the members",
   "x_is_already_a_member": "{x} is already a member of this workspace.",
@@ -151,7 +149,6 @@
     }
   },
   "back_to_members": "Back to members",
-  "administrators_manage_members_workers_use_the_modules": "Administrators can also add members. Workers use the other modules.",
   "accounts_on_this_device": "Accounts on this device",
   "add_account": "Add account",
   "in_use": "In use",
@@ -177,7 +174,6 @@
   "could_not_delete_the_workspace": "Could not delete the workspace. Try again.",
   "could_not_save_the_workspace": "Could not save the workspace. Try again.",
   "make_administrator": "Make administrator",
-  "make_worker": "Make worker",
   "remove": "Remove",
   "remove_x": "Remove {x}?",
   "@remove_x": {
@@ -236,5 +232,444 @@
   "this_legal_entity_was_not_found": "This legal entity was not found",
   "could_not_load_this_legal_entity": "Could not load this legal entity",
   "address": "Address",
-  "fill_with_random_values": "Fill with random values"
+  "fill_with_random_values": "Fill with random values",
+  "administration": "Administration",
+  "add_client": "Add client",
+  "register_client": "Register client",
+  "edit_client": "Edit client",
+  "back_to_clients": "Back to clients",
+  "no_client_registered_yet": "No client registered yet",
+  "could_not_load_the_clients": "Could not load the clients",
+  "could_not_load_this_client": "Could not load this client",
+  "could_not_save_the_client": "Could not save the client. Try again.",
+  "this_client_was_not_found": "This client was not found",
+  "delete_this_client": "Delete this client?",
+  "cpf_optional": "CPF (optional)",
+  "enter_a_valid_cpf": "Enter a valid CPF",
+  "needed_to_issue_invoices": "Needed to issue invoices",
+  "email_optional": "Email (optional)",
+  "phone_optional": "Phone (optional)",
+  "add_service": "Add service",
+  "add_product": "Add product",
+  "register_service": "Register service",
+  "register_product": "Register product",
+  "edit_service": "Edit service",
+  "edit_product": "Edit product",
+  "no_service_registered_yet": "No service registered yet",
+  "no_product_registered_yet": "No product registered yet",
+  "could_not_load_the_services": "Could not load the services",
+  "could_not_load_the_products": "Could not load the products",
+  "could_not_load_this_item": "Could not load this item",
+  "could_not_save_the_item": "Could not save the item. Try again.",
+  "this_item_was_not_found": "This item was not found",
+  "delete_this_item": "Delete this item?",
+  "only_owners_and_administrators_can_change_the_catalog": "Only owners and administrators can change services and products",
+  "description_optional": "Description (optional)",
+  "shown_on_the_invoice": "Shown on the invoice",
+  "price": "Price",
+  "go_back": "Go back",
+  "this_cannot_be_undone": "This cannot be undone.",
+  "enter_a_price_such_as_x": "Enter a price, such as {x}",
+  "@enter_a_price_such_as_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "menu_drawer": "Menu Drawer",
+  "ibge_city_code_optional": "IBGE city code (optional)",
+  "enter_the_7_digits_of_the_ibge_code": "Enter the 7 digits of the IBGE code",
+  "answer_from_the_gateway": "Answer from the gateway",
+  "sent_to_the_gateway": "Sent to the gateway",
+  "a_workspace_that_issued_invoices_cannot_be_deleted": "A workspace that issued invoices cannot be deleted: fiscal records must be kept.",
+  "back_to_financial": "Back to financial",
+  "client": "Client",
+  "service": "Service",
+  "could_not_issue_the_invoice": "Could not issue the invoice. Try again.",
+  "could_not_load_the_invoices": "Could not load the invoices",
+  "could_not_load_this_invoice": "Could not load this invoice",
+  "could_not_load_what_an_invoice_needs": "Could not load the legal entities, clients and services",
+  "each_step_keeps_a_copy_of_the_invoice_as_it_was": "Each step keeps a copy of the invoice as it was at that moment.",
+  "history": "History",
+  "invoice_data_at_this_moment": "Invoice data at this moment",
+  "invoice": "Invoice",
+  "invoices": "Invoices",
+  "issued_by": "Issued by",
+  "issued_by_the_tax_authority": "Issued by the tax authority",
+  "rejected_by_the_tax_authority": "Rejected by the tax authority",
+  "no_answer_from_the_tax_authority": "No answer from the tax authority",
+  "sent_to_the_tax_authority": "Sent to the tax authority",
+  "issued": "Issued",
+  "issuing": "Issuing",
+  "rejected": "Rejected",
+  "not_confirmed": "Not confirmed",
+  "issue_invoice": "Issue invoice",
+  "no_invoice_issued_yet": "No invoice issued yet",
+  "only_owners_and_administrators_can_see_invoices": "Only owners and administrators can see invoices",
+  "register_a_client_first": "Register a client first",
+  "register_a_legal_entity_in_admin_first": "Register a legal entity in Admin first",
+  "register_a_service_first": "Register a service first",
+  "this_invoice_was_not_found": "This invoice was not found",
+  "without_a_cpf_the_invoice_has_no_taker": "Without a CPF, the invoice has no taker",
+  "access_key_x": "Access key: {x}",
+  "@access_key_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "client_x": "Client: {x}",
+  "@client_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "issued_by_x": "Issued by: {x}",
+  "@issued_by_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "nfse_x_series_y": "NFS-e {x}, series {y}",
+  "@nfse_x_series_y": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "site": "Site",
+  "analytics": "Analytics",
+  "sample_data_analytics_are_not_collected_yet": "Sample data: analytics aren't collected yet",
+  "last_x_days": "Last {x} days",
+  "@last_x_days": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "page_views": "Page views",
+  "visitors": "Visitors",
+  "contact_us_clicks": "“Contact us” clicks",
+  "contact_rate": "Contact rate",
+  "views_per_day": "Views per day",
+  "x_views": "{x} views",
+  "@x_views": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "where_visitors_come_from": "Where visitors come from",
+  "visitor_cities": "Visitor cities",
+  "contact_us_clicks_by_button": "“Contact us” clicks by button",
+  "direct_visits": "Direct",
+  "phone_call": "Phone call",
+  "not_published": "Not published",
+  "preview": "Preview",
+  "publish": "Publish",
+  "address_not_defined_yet": "Address not defined yet",
+  "layout_only_nothing_here_is_saved_yet": "Layout only: nothing here is saved yet",
+  "texts": "Texts",
+  "salon_name": "Salon name",
+  "your_salon_name": "Your salon's name",
+  "headline": "Headline",
+  "your_salon_your_style": "Your salon, your style",
+  "about_us": "About us",
+  "a_neighbourhood_salon_for_hair_nails_and_care": "A neighbourhood salon for hair, nails and care.",
+  "opening_hours": "Opening hours",
+  "monday_to_saturday_9_am_to_7_pm": "Monday to Saturday, 9 am to 7 pm",
+  "contact_us": "Contact us",
+  "page_sections": "Page sections",
+  "location_map": "Location map",
+  "contact_us_button": "“Contact us” button",
+  "view_danfse": "View DANFSe",
+  "danfse": "DANFSe",
+  "back_to_the_invoice": "Back to the invoice",
+  "only_an_issued_invoice_has_a_danfse": "Only an issued invoice has a DANFSe",
+  "amount": "Amount",
+  "date": "Date",
+  "status": "Status",
+  "series": "Series",
+  "name_optional": "Name (optional)",
+  "their_email_is_used_when_left_empty": "Their email is used when left empty",
+  "catalog": "Catalog",
+  "price_tables": "Price tables",
+  "new_price_table": "New price table",
+  "rename_price_table": "Rename price table",
+  "the_default_table_is_used_when_no_other_is_chosen": "The default table is used when no other is chosen.",
+  "no_service_or_product_registered_yet": "No service or product registered yet.",
+  "could_not_load_the_price_tables": "Could not load the price tables.",
+  "item": "Item",
+  "kind": "Kind",
+  "product": "Product",
+  "no_price": "No price",
+  "stock": "Stock",
+  "x_in_stock": "{x} in stock",
+  "@x_in_stock": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "came_in": "Came in",
+  "went_out": "Went out",
+  "quantity": "Quantity",
+  "reason": "Reason",
+  "reason_optional": "Reason (optional)",
+  "such_as_a_purchase_a_sale_or_a_loss": "Such as a purchase, a sale or a loss",
+  "record_movement": "Record movement",
+  "type_a_whole_number_above_0": "Type a whole number above 0",
+  "movement": "Movement",
+  "movements": "Movements",
+  "by": "By",
+  "no_movement_recorded_yet": "No movement recorded yet.",
+  "this_product_was_not_found": "This product was not found.",
+  "could_not_load_the_stock": "Could not load the stock.",
+  "professionals": "Professionals",
+  "professional": "Professional",
+  "make_professional": "Make professional",
+  "administrators_also_add_members_professionals_use_the_rest": "Administrators can also add members. Professionals use the other modules.",
+  "money_in_and_out": "Money in and out",
+  "stock_movements": "Stock movements",
+  "new_record": "New record",
+  "money_came_in": "Money came in",
+  "money_went_out": "Money went out",
+  "came_in_x": "Came in: {x}",
+  "@came_in_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "went_out_x": "Went out: {x}",
+  "@went_out_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "balance_x": "Balance: {x}",
+  "@balance_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "no_money_recorded_yet": "No money recorded yet. Issued invoices and records added here show up in this list.",
+  "only_owners_and_administrators_can_see_the_money": "Only owners and administrators can see the money in and out.",
+  "could_not_load_the_money_in_and_out": "Could not load the money in and out.",
+  "such_as_rent_or_a_cash_sale": "Such as rent or a cash sale",
+  "type_an_amount_above_0": "Type an amount above 0",
+  "type_a_description": "Type a description",
+  "no_stock_movement_yet": "No stock movement yet. Record them from a product in Products.",
+  "could_not_load_the_stock_movements": "Could not load the stock movements.",
+  "description": "Description",
+  "financial_record": "Financial record",
+  "back_to_money_in_and_out": "Back to money in and out",
+  "open_invoice": "Open invoice",
+  "this_record_was_not_found": "This record was not found",
+  "could_not_load_this_record": "Could not load this record",
+  "cpf": "CPF",
+  "phone": "Phone",
+  "files": "Files",
+  "add_file": "Add file",
+  "no_files_yet": "No files yet.",
+  "this_file_cannot_be_sent": "This file can't be sent: it is empty or over 20 MB.",
+  "only_owners_and_administrators_can_change_these_files": "Only owners and administrators can change these files.",
+  "something_went_wrong_with_the_files": "Something went wrong with the files.",
+  "could_not_load_this_image": "Could not load this image.",
+  "units": "Units",
+  "milliliters_ml": "Milliliters (ml)",
+  "grams_g": "Grams (g)",
+  "counted_in": "Counted in",
+  "amount_per_package": "Amount per package",
+  "such_as_1000_for_a_1000_ml_bottle": "Such as 1000 for a 1000 ml bottle",
+  "enter_a_whole_number_above_0": "Enter a whole number above 0",
+  "add": "Add",
+  "add_item": "Add item",
+  "amount_used_optional": "Amount used (optional)",
+  "back_to_the_client": "Back to the client",
+  "cancelled": "Cancelled",
+  "choose_an_item_or_type_what_was_used": "Choose an item or type what was used",
+  "completed": "Completed",
+  "could_not_load_the_sessions": "Could not load the sessions",
+  "could_not_load_this_session": "Could not load this session",
+  "could_not_save_the_session": "Could not save the session",
+  "created_on_x_by_y": "Created on {x} by {y}",
+  "@created_on_x_by_y": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "from_stock": "From stock",
+  "in_x": "In {x}",
+  "@in_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "new_session": "New session",
+  "no_sessions_yet": "No sessions yet",
+  "nothing_used_yet": "Nothing used yet",
+  "observations": "Observations",
+  "observations_optional": "Observations (optional)",
+  "ongoing": "Ongoing",
+  "save_observations": "Save observations",
+  "scheduled": "Scheduled",
+  "session": "Session",
+  "something_not_in_the_catalog": "Something not in the catalog",
+  "such_as_the_colour_formula_or_how_it_went": "Such as the colour formula or how it went",
+  "such_as_toner_7_1_brought_by_the_client": "Such as toner 7.1 brought by the client",
+  "take_it_out_of_stock": "Take it out of stock",
+  "this_session_was_not_found": "This session was not found",
+  "units_short": "un.",
+  "used_items": "Used items",
+  "what_was_used": "What was used",
+  "yes": "Yes",
+  "you_are_not_a_member_of_this_workspace": "You are not a member of this workspace",
+  "prototypes": "Prototypes",
+  "ideas_being_shaped_not_features": "Ideas being shaped, not features. Nothing here is saved and the numbers are examples you can change. Only debug builds show this page.",
+  "fill_in_every_number": "Fill in every number",
+  "measures_and_partial_use": "Measures and partial use",
+  "a_session_can_use_part_of_a_package": "A product is counted in units, milliliters or grams. A session can use part of a package, such as 60 ml of a 1000 ml shampoo, and that use costs the same share of the purchase price.",
+  "purchase_price": "Purchase price",
+  "package_content_in_ml": "Package content (ml)",
+  "amount_used_in_ml": "Amount used (ml)",
+  "cost_of_this_use_x": "Cost of this use: {x}",
+  "@cost_of_this_use_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "the_session_would_take_this_out_of_stock": "The session would take the amount used out of stock and add this cost to the service.",
+  "pricing": "Pricing",
+  "margins_are_shares_of_the_selling_price": "Margins are shares of the selling price, not amounts added on top of the cost. With 30% operational and 20% profit, the cost is the other 50% of the price.",
+  "cost": "Cost",
+  "purchase_price_or_what_a_service_uses": "The purchase price, or what a service uses",
+  "operational_margin_percent": "Operational margin (%)",
+  "such_as_rent_power_and_the_professionals_share": "Such as rent, power and the professional's share",
+  "profit_margin_percent": "Profit margin (%)",
+  "what_is_left_for_the_salon": "What is left for the salon",
+  "minimum_price_x": "Minimum price: {x}",
+  "@minimum_price_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "covers_the_cost_and_the_operation_with_no_profit": "Pays the cost and the operation, with no profit. A price table could refuse anything below it.",
+  "suggested_price_x": "Suggested price: {x}",
+  "@suggested_price_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "covers_the_cost_the_operation_and_the_profit": "Pays the cost, the operation and the profit margin.",
+  "selling_at_cost": "Selling at cost",
+  "selling_at_cost_can_mean_x_or_y": "It can mean two things, and the system has to pick one: at the purchase price ({x}), where the salon still pays the operation out of its pocket, or at the minimum price ({y}), which pays the operation but earns nothing.",
+  "@selling_at_cost_can_mean_x_or_y": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "stock_and_bulk": "Stock and bulk",
+  "stock_is_counted_in_the_products_measure": "Stock is counted in the product's measure, so an open bottle counts as what is left in it.",
+  "minimum_stock": "Minimum stock",
+  "with_x_left_and_a_minimum_of_y_it_warns_to_buy": "With {x} left and a minimum of {y}, the system would warn that it is time to buy more.",
+  "@with_x_left_and_a_minimum_of_y_it_warns_to_buy": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "bulk": "Bulk",
+  "a_gallon_bought_for_x_split_into_bottles_costs_y_each": "A 5000 ml gallon bought for {x} and split into 1000 ml bottles makes each bottle cost {y}.",
+  "@a_gallon_bought_for_x_split_into_bottles_costs_y_each": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "ideas_for_later": "Ideas for later",
+  "not_built_written_here_so_they_are_not_forgotten": "Not built yet, written here so they are not forgotten.",
+  "usage_suggestions": "Usage suggestions",
+  "knowing_the_service_an_ai_suggests_how_much_it_takes": "Knowing the service, an AI suggests how much of each product it usually takes.",
+  "consistency_review": "Consistency review",
+  "the_server_looks_for_records_that_do_not_add_up": "The server reads the records looking for what does not add up, such as a product that never leaves stock, and suggests corrections.",
+  "processing_unit": "Processing unit",
+  "a_separate_computer_for_heavy_work_called_as_an_api": "A separate computer for heavy work, such as upscaling photos with AI, called as an API.",
+  "price_tables_for_groups_of_clients": "Price tables for groups of clients",
+  "such_as_relatives_paying_the_minimum_price": "Such as relatives paying the minimum price.",
+  "fill_in_every_number_with_margins_under_100": "Fill in every number, with margins adding up to less than 100%",
+  "animations": "Animations",
+  "play_again": "Play again",
+  "when_off_everything_shows_its_final_look_at_once": "When off, everything shows its final look at once. The device's reduce motion setting turns them off too.",
+  "made_to_feel_good_to_use": "Made to feel good to use",
+  "each_effect_below_is_a_candidate_for_the_app": "Each effect below is a candidate for the app, with where it could go. Colours come from the theme, so they follow light and dark.",
+  "spotlight": "Spotlight",
+  "a_soft_light_follows_the_pointer": "A soft light follows the pointer, or the finger, across the card. For cards the user picks from, such as the workspaces.",
+  "move_the_pointer_over_this_card": "Move the pointer over this card",
+  "tilt_and_counting_up": "Tilt and counting up",
+  "the_card_leans_toward_the_pointer": "The card leans toward the pointer, and its number counts up when it appears. For the few numbers that matter, such as the dashboard's.",
+  "money_in_today": "Money in today",
+  "moving_border": "Moving border",
+  "a_light_runs_around_the_most_important_action": "A light runs around the edge of the one action that matters most on a page, such as issuing an invoice. This button does nothing.",
+  "words_rising_in": "Words rising in",
+  "text_rises_in_word_by_word": "Text rises in word by word, for a welcome or an empty page.",
+  "welcome_back_your_first_session_starts_at_x": "Welcome back, your first session starts at {x}",
+  "@welcome_back_your_first_session_starts_at_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "rows_one_after_another": "Rows one after another",
+  "the_rows_of_a_sheet_come_in_one_by_one": "The rows of a sheet come in one by one when the list loads, instead of all at once.",
+  "measures_and_pricing": "Measures and pricing",
+  "partial_use_margins_minimum_price_and_stock": "Partial use of a package, margins, minimum price, selling at cost, minimum stock and bulk.",
+  "effects_that_make_the_app_feel_good_to_use": "Effects that make the app feel good to use, and a switch that turns them all off.",
+  "the_salons_public_page_with_sample_texts": "The salon's public page and its settings, with sample texts. Nothing is saved.",
+  "visits_to_the_public_page_with_sample_numbers": "Visits to the salon's public page, with sample numbers."
 }

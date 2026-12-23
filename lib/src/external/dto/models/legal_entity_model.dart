@@ -9,6 +9,7 @@ class LegalEntityModel extends LegalEntityEntity {
     required super.legalName,
     required super.tradeName,
     required super.municipalRegistration,
+    required super.municipalityCode,
     required super.taxRegime,
     required super.address,
   });
@@ -23,6 +24,7 @@ class LegalEntityModel extends LegalEntityEntity {
       legalName: json['legalName'] as String? ?? '',
       tradeName: json['tradeName'] as String? ?? '',
       municipalRegistration: json['municipalRegistration'] as String? ?? '',
+      municipalityCode: json['municipalityCode'] as String? ?? '',
       taxRegime:
           TaxRegimeEnum.values.asNameMap()[json['taxRegime']] ??
           TaxRegimeEnum.simplesNacional,
@@ -39,6 +41,7 @@ class LegalEntityModel extends LegalEntityEntity {
       legalName: legalEntity.legalName,
       tradeName: legalEntity.tradeName,
       municipalRegistration: legalEntity.municipalRegistration,
+      municipalityCode: legalEntity.municipalityCode,
       taxRegime: legalEntity.taxRegime,
       address: legalEntity.address,
     );
@@ -51,6 +54,7 @@ class LegalEntityModel extends LegalEntityEntity {
       'legalName': legalName,
       'tradeName': tradeName,
       'municipalRegistration': municipalRegistration,
+      'municipalityCode': municipalityCode,
       'taxRegime': taxRegime.name,
       'address': AddressModel.fromEntity(address).toJson(),
     };

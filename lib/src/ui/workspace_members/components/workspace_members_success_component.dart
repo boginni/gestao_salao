@@ -6,7 +6,7 @@ import '../../../domain/dto/entities/member_entity.dart';
 import '../../../domain/dto/entities/member_role_enum.dart';
 import '../../../domain/failures/owner_member_is_protected_failure.dart';
 import '../../../domain/failures/workspace_access_denied_failure.dart';
-import 'workspace_member_tile.dart';
+import 'workspace_members_sheet_widget.dart';
 
 /// A column without its own scroll: the admin module scrolls it with the
 /// workspace section.
@@ -48,7 +48,6 @@ class WorkspaceMembersSuccessComponent extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final memberChangeFailure = this.memberChangeFailure;
-    final isAnyMemberChanging = changingMemberUserId != null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -71,20 +70,11 @@ class WorkspaceMembersSuccessComponent extends StatelessWidget {
             memberChangeFailureText(memberChangeFailure, l10n),
             style: TextStyle(color: theme.colorScheme.error),
           ),
-        Card.outlined(
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              for (final member in members)
-                WorkspaceMemberTile(
-                  member: member,
-                  isChanging: changingMemberUserId == member.userId,
-                  canChange: !isAnyMemberChanging,
-                  onChangeRole: (role) => onChangeRole(member, role),
-                  onRemove: () => onRemove(member),
-                ),
-            ],
-          ),
+        WorkspaceMembersSheetWidget(
+          members: members,
+          changingMemberUserId: changingMemberUserId,
+          onChangeRole: onChangeRole,
+          onRemove: onRemove,
         ),
       ],
     );

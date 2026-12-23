@@ -12,7 +12,7 @@ class PostgresUserDatasource {
   Future<UserEntity> saveSignIn(VerifiedTokenEntity token) async {
     final rows = await database.execute(
       Sql.named('''
-        insert into users (firebase_uid, email)
+        insert into ac_users (firebase_uid, email)
         values (@firebaseUid, @email)
         on conflict (firebase_uid) do update
           set email = excluded.email, last_seen_at = now()

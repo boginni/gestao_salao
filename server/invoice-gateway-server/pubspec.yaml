@@ -1,0 +1,29 @@
+name: invoice_gateway_server
+description: "Issues NFS-e for the programs that call it, over REST and JSON, through the national authority, a provider or a fake."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+workspace:
+  - packages/invoice_gateway_core
+  - packages/invoice_gateway_danfse
+  - packages/invoice_gateway_fake
+
+dependencies:
+  error_handler_with_result:
+    path: ../../../feature_support_lib/packages/error_handler_with_result
+  invoice_gateway_core:
+    path: packages/invoice_gateway_core
+  invoice_gateway_danfse:
+    path: packages/invoice_gateway_danfse
+  invoice_gateway_fake:
+    path: packages/invoice_gateway_fake
+  shelf: ^1.4.3
+  shelf_router: ^1.1.5
+
+dev_dependencies:
+  lints: ^6.0.0
+  mocktail: ^1.0.5
+  test: ^1.25.6
