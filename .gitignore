@@ -70,3 +70,8 @@ env.json
 #env
 # Golden test failure output
 **/failures/
+
+# Secrets: kept in secrets/ and in the app's encrypted store, never in git
+secrets/
+/android/app/google-services.json
+/lib/src/external/firebase/firebase_options.dart
